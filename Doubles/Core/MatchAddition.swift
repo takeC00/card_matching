@@ -22,8 +22,13 @@ struct MatchAddition: Sendable {
         }
     }
 
-    func applying() -> Session {
+    var allocation: (base: Int, extra: Int) {
         let (base, extra) = (matchCount * 4).quotientAndRemainder(dividingBy: session.active.count)
+        return (base, extra)
+    }
+
+    func applying() -> Session {
+        let (base, extra) = allocation
         var counts = Dictionary(uniqueKeysWithValues: session.active.map { ($0, base) })
         if extra > 0 {
             // 未入力の予定も含め、出場が少ない人、最後の出場が古い人の順に余り枠を配る。

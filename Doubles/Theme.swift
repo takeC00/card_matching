@@ -86,6 +86,44 @@ struct PrimaryButton: ButtonStyle {
     }
 }
 
+struct Counter: View {
+    let title: String
+    let unit: String
+    let range: ClosedRange<Int>
+    @Binding var value: Int
+
+    var body: some View {
+        VStack(spacing: 6) {
+            Text(title).font(.headline)
+            HStack {
+                adjust(-1)
+                Spacer()
+                HStack(alignment: .lastTextBaseline) {
+                    Text("\(value)").font(.system(size: 48, weight: .black)).monospacedDigit()
+                    Text(unit).font(.subheadline.bold()).foregroundStyle(Color.mintText)
+                }
+                .accessibilityElement(children: .combine)
+                Spacer()
+                adjust(1)
+            }
+        }
+    }
+
+    private func adjust(_ step: Int) -> some View {
+        Button {
+            if range.contains(value + step) { value += step }
+        } label: {
+            Image(systemName: step < 0 ? "minus" : "plus")
+                .font(.title3.weight(.semibold))
+                .frame(width: 48, height: 48)
+                .background(.white.opacity(0.12), in: Circle())
+        }
+        .buttonRepeatBehavior(.enabled)
+        .accessibilityLabel(title + (step < 0 ? "を減らす" : "を増やす"))
+        .disabled(!range.contains(value + step))
+    }
+}
+
 struct AppTitle: View {
     let availableWidth: CGFloat
 

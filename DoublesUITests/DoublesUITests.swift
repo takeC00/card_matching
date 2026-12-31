@@ -64,6 +64,38 @@ final class DoublesUITests: XCTestCase {
         capture("share")
     }
 
+    func testAddMatches() {
+        let app = launch()
+        tap(app, "checkCards")
+        tap(app, "startSession")
+        tap(app, "match1-left")
+        let originalPair = app.buttons["match1-left"].label
+        tap(app, "addMatches")
+        tap(app, "追加する試合数を増やす")
+        XCTAssertEqual(app.buttons["applyAddition"].label, "2試合を追加")
+        XCTAssertTrue(app.staticTexts["8人が1試合"].exists)
+        tap(app, "cancelAddition")
+        XCTAssertTrue(app.staticTexts["1 / 10 試合入力済み"].waitForExistence(timeout: 3))
+
+        tap(app, "addMatches")
+        tap(app, "1人あたり")
+        XCTAssertEqual(app.buttons["applyAddition"].label, "3試合を追加")
+        XCTAssertTrue(app.staticTexts["8人が1試合、2人が2試合"].exists)
+        capture("addition")
+        tap(app, "applyAddition")
+        let added = app.buttons["match11-right"]
+        XCTAssertTrue(added.waitForExistence(timeout: 5))
+        XCTAssertTrue(added.isHittable)
+        XCTAssertEqual(added.value as? String, "未入力")
+        capture("extended")
+        tap(app, "match11-right")
+        app.terminate()
+        app.launch()
+        XCTAssertTrue(app.staticTexts["2 / 13 試合入力済み"].waitForExistence(timeout: 6))
+        XCTAssertEqual(app.buttons["match1-left"].label, originalPair)
+        XCTAssertEqual(app.buttons["match1-left"].value as? String, "勝ち")
+    }
+
     func testRosterAndReset() {
         let app = launch()
         tap(app, "checkCards")
@@ -97,6 +129,7 @@ final class DoublesUITests: XCTestCase {
         tap(app, "selectCard0")
         tap(app, "applyChange")
         XCTAssertTrue(app.staticTexts["参加者待ち"].waitForExistence(timeout: 4))
+        XCTAssertFalse(app.buttons["addMatches"].isEnabled)
         tap(app, "join")
         tap(app, "selectCard4")
         tap(app, "applyChange")
@@ -106,5 +139,12 @@ final class DoublesUITests: XCTestCase {
         capture("completed")
         tap(app, "undo")
         XCTAssertTrue(app.buttons["match1-right"].waitForExistence(timeout: 4))
+        tap(app, "match1-left")
+        tap(app, "addMatches")
+        tap(app, "applyAddition")
+        XCTAssertTrue(app.buttons["match2-left"].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.buttons["match1-left"].exists)
+        XCTAssertTrue(app.buttons["pending"].isSelected)
+        capture("addedAfterCompletion")
     }
 }

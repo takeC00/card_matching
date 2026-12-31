@@ -7,6 +7,7 @@ struct MatchListView: View {
     @State private var last: ScoreEdit?
     @State private var correcting: Match?
     @State private var changing: RosterAction?
+    @State private var addingMatches = false
     @State private var lockedUntil = Date.distantPast
 
     private var pending: Int { session.matches.count - session.completedCount }
@@ -14,9 +15,18 @@ struct MatchListView: View {
     var body: some View {
         VStack(spacing: 0) {
             header
-            HStack(spacing: 10) {
-                changeButton(.join, disabled: session.participants.count == 52)
-                changeButton(.leave, disabled: session.active.isEmpty)
+            HStack(spacing: 8) {
+                actionButton(RosterAction.join.title, icon: "person.badge.plus",
+                             disabled: pending == 0 || session.participants.count == 52) { changing = .join }
+                    .accessibilityIdentifier("join")
+                actionButton(RosterAction.leave.title, icon: "person.badge.minus",
+                             disabled: pending == 0 || session.active.isEmpty) { changing = .leave }
+                    .accessibilityIdentifier("leave")
+                actionButton("試合追加", icon: "plus.circle", disabled: !session.canAddMatches) {
+                    addingMatches = true
+                }
+                .foregroundStyle(Color.gold)
+                .accessibilityIdentifier("addMatches")
             }
             .padding(.bottom, 12)
             if session.pausedFrom != nil {
@@ -24,34 +34,17 @@ struct MatchListView: View {
                     .font(.footnote).foregroundStyle(Color.gold).padding(.bottom, 10)
             }
             filters
-            ScrollView {
-                LazyVStack(spacing: 0) {
-                    if pendingOnly && pending == 0 {
-                        VStack(spacing: 18) {
-                            Image(systemName: "checkmark.circle.fill").font(.system(size: 44))
-                            Text("全試合の入力が完了しました").font(.headline)
-                            Button("すべての試合を表示") { pendingOnly = false }
-                                .buttonStyle(.bordered)
-                        }
-                        .foregroundStyle(Color.gold)
-                        .padding(.top, 54)
-                    }
-                    ForEach(pendingOnly ? session.matches.filter { $0.winner == nil } : session.matches) { match in
-                        matchRow(match)
-                    }
-                }
-            }
-            .id(pendingOnly)
+            matchList
             if let last {
                 undoBar(last)
             }
         }
         .padding(.horizontal, 18)
         .sheet(item: $changing) { action in
-            RosterSheet(session: session, action: action) { updated in
-                last = nil
-                save(updated)
-            }
+            RosterSheet(session: session, action: action, apply: saveSchedule)
+        }
+        .sheet(isPresented: $addingMatches) {
+            MatchAdditionSheet(session: session, apply: saveSchedule)
         }
         .confirmationDialog(
             correcting.map { "第\($0.id)試合の記録を訂正" } ?? "",
@@ -72,18 +65,50 @@ struct MatchListView: View {
         }
     }
 
-    private func changeButton(_ action: RosterAction, disabled: Bool) -> some View {
-        Button { changing = action } label: {
-            Label(action.title, systemImage: action == .join ? "plus" : "minus")
+    private func saveSchedule(_ updated: Session) {
+        last = nil
+        save(updated)
+    }
+
+    private var matchList: some View {
+        ScrollViewReader { proxy in
+            ScrollView {
+                LazyVStack(spacing: 0) {
+                    if pendingOnly && pending == 0 {
+                        VStack(spacing: 18) {
+                            Image(systemName: "checkmark.circle.fill").font(.system(size: 44))
+                            Text("全試合の入力が完了しました").font(.headline)
+                            Button("すべての試合を表示") { pendingOnly = false }
+                                .buttonStyle(.bordered)
+                        }
+                        .foregroundStyle(Color.gold)
+                        .padding(.top, 54)
+                    }
+                    ForEach(pendingOnly ? session.matches.filter { $0.winner == nil } : session.matches) { match in
+                        matchRow(match)
+                    }
+                }
+            }
+            .id(pendingOnly)
+            .onChange(of: session.matches.count) { previous, current in
+                if current > previous { proxy.scrollTo(previous + 1, anchor: .top) }
+            }
+        }
+    }
+
+    private func actionButton(_ title: String, icon: String, disabled: Bool,
+                              action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Label(title, systemImage: icon)
                 .font(.subheadline.bold())
+                .lineLimit(1).minimumScaleFactor(0.75)
                 .frame(maxWidth: .infinity, minHeight: 44)
                 .background(.white.opacity(0.085), in: RoundedRectangle(cornerRadius: 10))
                 .overlay { RoundedRectangle(cornerRadius: 10).stroke(.white.opacity(0.2)) }
         }
         .buttonStyle(.plain)
-        .disabled(disabled || pending == 0)
-        .opacity(disabled || pending == 0 ? 0.45 : 1)
-        .accessibilityIdentifier(action == .join ? "join" : "leave")
+        .disabled(disabled)
+        .opacity(disabled ? 0.45 : 1)
     }
 
     private var header: some View {
