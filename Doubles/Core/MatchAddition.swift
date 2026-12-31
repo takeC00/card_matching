@@ -1,5 +1,5 @@
 extension Session {
-    var canAddMatches: Bool { pausedFrom == nil && active.count >= 4 }
+    var canAddMatches: Bool { pausedFrom == nil && SchedulePlan.canPlay(active, mode: mode) }
 }
 
 struct MatchAddition: Sendable {
@@ -9,17 +9,21 @@ struct MatchAddition: Sendable {
 
     static let range = 1...99
     private let session: Session
-    let matchCount: Int
+    let plan: SchedulePlan
+    var matchCount: Int { plan.matchCount }
 
     init?(session: Session, amount: Int, unit: Unit) {
         guard session.canAddMatches, Self.range.contains(amount) else { return nil }
         self.session = session
+        let preview: SchedulePlan?
         switch unit {
         case .matches:
-            matchCount = amount
+            preview = SchedulePlan(players: session.active, mode: session.mode, total: amount, keeping: session.matches)
         case .perPlayer:
-            matchCount = (session.active.count * amount + 3) / 4
+            preview = SchedulePlan(players: session.active, mode: session.mode, perPlayer: amount)
         }
+        guard let preview else { return nil }
+        plan = preview
     }
 
     var allocation: (base: Int, extra: Int) {
@@ -28,28 +32,10 @@ struct MatchAddition: Sendable {
     }
 
     func applying() -> Session {
-        let (base, extra) = allocation
-        var counts = Dictionary(uniqueKeysWithValues: session.active.map { ($0, base) })
-        if extra > 0 {
-            // 未入力の予定も含め、出場が少ない人、最後の出場が古い人の順に余り枠を配る。
-            var history: [Card: (count: Int, last: Int)] = [:]
-            for match in session.matches {
-                for card in match.players {
-                    history[card] = ((history[card]?.count ?? 0) + 1, match.id)
-                }
-            }
-            let ranked = session.active.shuffled().sorted {
-                (history[$0] ?? (0, 0)) < (history[$1] ?? (0, 0))
-            }
-            for card in ranked.prefix(extra) {
-                counts[card, default: 0] += 1
-            }
-        }
-
         let first = session.matches.count + 1
         let numbers = Array(first..<(first + matchCount))
         var updated = session
-        updated.matches += Scheduler.generate(counts: counts, numbers: numbers, keeping: session.matches)
+        updated.matches += plan.generate(numbers: numbers, keeping: session.matches)
         return updated
     }
 }
