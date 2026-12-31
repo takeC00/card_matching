@@ -171,6 +171,7 @@ struct MatchListView: View {
     private func team(_ match: Match, _ side: Side) -> some View {
         let cards = match.team(side)
         let won = match.winner == side
+        let lost = match.winner != nil && !won
         return Button {
             guard Date.now >= lockedUntil else { return }
             if match.winner != nil {
@@ -181,20 +182,25 @@ struct MatchListView: View {
             }
         } label: {
             HStack(spacing: 2) {
-                CardFace(card: cards[0], size: 18).frame(maxWidth: .infinity)
+                teamCard(cards[0], lost: lost)
                 Rectangle().fill(Color.ink.opacity(0.14)).frame(width: 1, height: 24)
-                CardFace(card: cards[1], size: 18).frame(maxWidth: .infinity)
+                teamCard(cards[1], lost: lost)
             }
             .padding(.horizontal, 3)
             .frame(maxWidth: .infinity, minHeight: 44)
-            .background(won || match.winner == nil ? Color.paper : Color.mintText, in: RoundedRectangle(cornerRadius: 8))
+            .background(lost ? Color.losingPairBackground : Color.paper, in: RoundedRectangle(cornerRadius: 8))
             .selectionMark(won)
         }
         .buttonStyle(.plain)
         .accessibilityLabel("第\(match.id)試合 " + cards.map(\.spokenName).joined(separator: "と"))
-        .accessibilityValue(won ? "勝ち" : match.winner == nil ? "未入力" : "負け")
+        .accessibilityValue(won ? "勝ち" : lost ? "負け" : "未入力")
         .accessibilityHint(match.winner == nil ? "勝ちを記録" : "勝敗を訂正")
         .accessibilityIdentifier("match\(match.id)-\(side.rawValue)")
+    }
+
+    private func teamCard(_ card: Card, lost: Bool) -> some View {
+        CardFace(card: card, size: 18, color: lost && card.isRed ? .losingSuitRed : nil)
+            .frame(maxWidth: .infinity)
     }
 
     private func record(_ winner: Side?, for id: Int) {

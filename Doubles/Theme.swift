@@ -7,6 +7,8 @@ extension Color {
     static let ink = Color(red: 0.063, green: 0.184, blue: 0.157)
     static let paper = Color(red: 1, green: 0.998, blue: 0.969)
     static let suitRed = Color(red: 0.78, green: 0.115, blue: 0.217)
+    static let losingPairBackground = Color(red: 0.54, green: 0.68, blue: 0.63)
+    static let losingSuitRed = Color(red: 0.46, green: 0.04, blue: 0.13)
 }
 
 struct FeltBackground: View {
