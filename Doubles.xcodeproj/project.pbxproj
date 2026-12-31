@@ -15,13 +15,13 @@
 			productRefGroup = DA0000000000000000000003;
 			projectDirPath = "";
 			projectRoot = "";
-			targets = (DA0000000000000000000064, );
+			targets = (DA0000000000000000000064, DA00000000000000000000C8, );
 		};
 		DA0000000000000000000002 = {
-			isa = PBXGroup; children = (DA0000000000000000000065, DA0000000000000000000003, ); sourceTree = "<group>";
+			isa = PBXGroup; children = (DA0000000000000000000065, DA00000000000000000000C9, DA0000000000000000000003, ); sourceTree = "<group>";
 		};
 		DA0000000000000000000003 = {
-			isa = PBXGroup; children = (DA0000000000000000000066, ); name = Products; sourceTree = "<group>";
+			isa = PBXGroup; children = (DA0000000000000000000066, DA00000000000000000000CA, ); name = Products; sourceTree = "<group>";
 		};
 		DA000000000000000000000A = {
 			isa = XCConfigurationList; buildConfigurations = (DA000000000000000000000B, DA000000000000000000000C, ); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release;
@@ -131,6 +131,74 @@
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+			};
+			name = Release;
+		};
+		DA00000000000000000000C9 = {
+			isa = PBXFileSystemSynchronizedRootGroup; path = DoublesUITests; sourceTree = "<group>";
+		};
+		DA00000000000000000000CA = {
+			isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = DoublesUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		DA00000000000000000000CB = {
+			isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0;
+		};
+		DA00000000000000000000CC = {
+			isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0;
+		};
+		DA00000000000000000000CD = {
+			isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0;
+		};
+		DA000000000000000000003C = {
+			isa = PBXContainerItemProxy; containerPortal = DA0000000000000000000001; proxyType = 1; remoteGlobalIDString = DA0000000000000000000064; remoteInfo = Doubles;
+		};
+		DA000000000000000000003D = {
+			isa = PBXTargetDependency; target = DA0000000000000000000064; targetProxy = DA000000000000000000003C;
+		};
+		DA00000000000000000000C8 = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = DA00000000000000000000D2;
+			buildPhases = (DA00000000000000000000CB, DA00000000000000000000CC, DA00000000000000000000CD, );
+			buildRules = ();
+			dependencies = (DA000000000000000000003D, );
+			fileSystemSynchronizedGroups = (DA00000000000000000000C9, );
+			name = DoublesUITests;
+			productName = DoublesUITests;
+			productReference = DA00000000000000000000CA;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		DA00000000000000000000D2 = {
+			isa = XCConfigurationList; buildConfigurations = (DA00000000000000000000D3, DA00000000000000000000D4, ); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release;
+		};
+		DA00000000000000000000D3 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = jp.takeC00.DoublesUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_TARGET_NAME = Doubles;
+			};
+			name = Debug;
+		};
+		DA00000000000000000000D4 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = jp.takeC00.DoublesUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_TARGET_NAME = Doubles;
 			};
 			name = Release;
 		};

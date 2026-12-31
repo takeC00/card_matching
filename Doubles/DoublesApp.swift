@@ -16,7 +16,15 @@ private struct TodayView: View {
     @State private var session: Session?
     @State private var loaded = false
     @State private var fileError: String?
-    private let file = SessionFile()
+    private let file: SessionFile = {
+        #if DEBUG
+        if let identifier = ProcessInfo.processInfo.environment["DOUBLES_TEST_SESSION"],
+           let uuid = UUID(uuidString: identifier) {
+            return SessionFile(url: URL.temporaryDirectory.appending(path: uuid.uuidString))
+        }
+        #endif
+        return SessionFile()
+    }()
 
     var body: some View {
         Group {

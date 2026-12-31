@@ -1,0 +1,104 @@
+import XCTest
+
+@MainActor
+final class DoublesUITests: XCTestCase {
+    private func launch() -> XCUIApplication {
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        app.launchArguments = ["-AppleLanguages", "(ja)", "-AppleLocale", "ja_JP"]
+        app.launchEnvironment["DOUBLES_TEST_SESSION"] = UUID().uuidString
+        app.launch()
+        return app
+    }
+
+    private func capture(_ name: String) {
+        let image = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        image.name = name
+        image.lifetime = .keepAlways
+        add(image)
+    }
+
+    private func tap(_ app: XCUIApplication, _ name: String, file: StaticString = #filePath, line: UInt = #line) {
+        let button = app.buttons[name].firstMatch
+        XCTAssertTrue(button.exists || button.waitForExistence(timeout: 8),
+                      "ボタンが存在しません \(name)", file: file, line: line)
+        button.tap()
+    }
+
+    func testSessionAndScoring() {
+        let app = launch()
+        tap(app, "checkCards")
+        capture("deck")
+        tap(app, "startSession")
+        tap(app, "match1-left")
+        tap(app, "match2-right")
+        capture("matches")
+        tap(app, "pending")
+        XCTAssertFalse(app.buttons["match1-left"].exists)
+        tap(app, "match3-right")
+        XCTAssertFalse(app.buttons["match3-right"].exists)
+        capture("filtered")
+        tap(app, "undo")
+        XCTAssertTrue(app.buttons["match3-right"].waitForExistence(timeout: 3))
+        tap(app, "all")
+        tap(app, "match1-right")
+        tap(app, "未入力に戻す")
+        tap(app, "undo")
+        app.terminate()
+        app.launch()
+        let first = app.buttons["match1-left"]
+        XCTAssertTrue(first.waitForExistence(timeout: 8))
+        XCTAssertEqual(first.value as? String, "勝ち")
+        XCTAssertEqual(app.buttons["match2-right"].value as? String, "勝ち")
+        tap(app, "tab-結果")
+        capture("results")
+        tap(app, "shareResults")
+        XCTAssertTrue(app.otherElements["ActivityListView"].waitForExistence(timeout: 6) ||
+                      app.sheets.firstMatch.exists || app.otherElements["ActivityViewController"].exists)
+        capture("share")
+    }
+
+    func testRosterAndReset() {
+        let app = launch()
+        tap(app, "checkCards")
+        tap(app, "startSession")
+        tap(app, "match1-left")
+        tap(app, "leave")
+        tap(app, "selectCard1")
+        capture("change")
+        tap(app, "cancelChange")
+        tap(app, "leave")
+        tap(app, "selectCard1")
+        tap(app, "applyChange")
+        tap(app, "join")
+        tap(app, "selectCard10")
+        tap(app, "applyChange")
+        XCTAssertTrue(app.buttons["match1-left"].waitForExistence(timeout: 5))
+        XCTAssertEqual(app.buttons["match1-left"].value as? String, "勝ち")
+        tap(app, "tab-カード")
+        tap(app, "resetDay")
+        tap(app, "消去して作り直す")
+        XCTAssertTrue(app.buttons["checkCards"].waitForExistence(timeout: 4))
+    }
+
+    func testPauseAndLastMatch() {
+        let app = launch()
+        for _ in 0..<6 { tap(app, "参加人数を減らす") }
+        for _ in 0..<3 { tap(app, "1人あたりの試合数を減らす") }
+        tap(app, "checkCards")
+        tap(app, "startSession")
+        tap(app, "leave")
+        tap(app, "selectCard0")
+        tap(app, "applyChange")
+        XCTAssertTrue(app.staticTexts["参加者待ち"].waitForExistence(timeout: 4))
+        tap(app, "join")
+        tap(app, "selectCard4")
+        tap(app, "applyChange")
+        tap(app, "pending")
+        tap(app, "match1-right")
+        XCTAssertTrue(app.staticTexts["全試合の入力が完了しました"].waitForExistence(timeout: 4))
+        capture("completed")
+        tap(app, "undo")
+        XCTAssertTrue(app.buttons["match1-right"].waitForExistence(timeout: 4))
+    }
+}
