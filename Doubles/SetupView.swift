@@ -60,7 +60,8 @@ struct SetupView: View {
     }
 
     private var setup: some View {
-        GeometryReader { bounds in
+        let inset: CGFloat = 22
+        return GeometryReader { bounds in
             ScrollView {
                 VStack(spacing: 12) {
                     Spacer(minLength: 4)
@@ -69,7 +70,7 @@ struct SetupView: View {
                         .frame(maxHeight: min(244, bounds.size.height * 0.30))
                         .accessibilityHidden(true)
                     VStack(spacing: 7) {
-                        AppTitle()
+                        AppTitle(availableWidth: bounds.size.width - 2 * inset)
                         Text("ダブルスの試合表を作成")
                             .font(.subheadline.bold()).foregroundStyle(Color.mintText)
                     }
@@ -90,7 +91,7 @@ struct SetupView: View {
                     .padding(.top, 8)
                     .padding(.bottom, 16)
                 }
-                .padding(.horizontal, 22)
+                .padding(.horizontal, inset)
                 .frame(minHeight: bounds.size.height)
             }
         }

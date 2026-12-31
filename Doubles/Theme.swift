@@ -85,6 +85,11 @@ struct PrimaryButton: ButtonStyle {
 }
 
 struct AppTitle: View {
+    let availableWidth: CGFloat
+
+    // 和文8文字、筆記体のde、2つのマークを合わせて全角約11文字分。
+    private var size: CGFloat { min(33, max(1, availableWidth / 11)) }
+
     private static let letteringGold = LinearGradient(
         stops: [
             .init(color: Color(red: 1, green: 0.73, blue: 0.19), location: 0.14),
@@ -100,17 +105,24 @@ struct AppTitle: View {
         HStack(spacing: 2) {
             Text("トランプ").fontWeight(.black)
             Text(verbatim: "de")
-                .font(.custom("SnellRoundhand-Black", fixedSize: 48))
+                .font(.custom("SnellRoundhand-Black", fixedSize: size * 1.72))
                 .foregroundStyle(Self.letteringGold)
                 .shadow(color: .black.opacity(0.32), radius: 1, y: 1)
                 .padding(.leading, 1)
                 .padding(.trailing, 5)
-                .frame(height: 34)
+                .frame(height: size * 1.2)
             Text("ダブルス").fontWeight(.black)
             Text(verbatim: "♦︎").foregroundStyle(Color(red: 1, green: 0.36, blue: 0.39))
-            Text(verbatim: "♠︎")
+            Image(systemName: "suit.spade.fill")
+                .font(.system(size: size * 0.8, weight: .regular))
+                .foregroundStyle(.black)
+                .background {
+                    Image(systemName: "suit.spade.fill")
+                        .font(.system(size: size * 0.8, weight: .heavy))
+                        .foregroundStyle(Color(red: 1, green: 0.92, blue: 0.70))
+                }
         }
-        .font(.system(size: 28, weight: .heavy))
+        .font(.system(size: size, weight: .heavy))
         .lineLimit(1)
         .minimumScaleFactor(0.7)
         .accessibilityElement(children: .ignore)
