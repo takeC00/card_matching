@@ -44,6 +44,9 @@ struct RosterSheet: View {
                 }
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
+                    if session.mode != .simple {
+                        LevelLegend()
+                    }
                     HStack {
                         Text(action == .join ? "参加するカード" : "退出するカード")
                         Spacer()
@@ -76,7 +79,9 @@ struct RosterSheet: View {
                         Text("残りの出場枠か、再開に必要な未使用の札が足りません。人数または開始位置を変更してください。")
                             .foregroundStyle(Color.gold)
                     } else if change.willPause {
-                        Text("4人そろうまで対象の試合を保留します。「途中参加」で参加者を追加してください。")
+                        Text(session.mode == .separate
+                             ? "参加する色ごとに4人そろうまで保留します。「途中参加」で足りない色の人を追加してください。"
+                             : "4人そろうまで対象の試合を保留します。「途中参加」で参加者を追加してください。")
                             .foregroundStyle(Color.gold)
                     }
                 }

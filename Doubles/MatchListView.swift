@@ -30,7 +30,9 @@ struct MatchListView: View {
             }
             .padding(.bottom, 12)
             if session.pausedFrom != nil {
-                Text("試合を保留中です。「途中参加」で4人そろうと再開します。")
+                Text(session.mode == .separate
+                     ? "試合を保留中です。「途中参加」で人数の足りない色を4人にしてください。"
+                     : "試合を保留中です。「途中参加」で4人そろうと再開します。")
                     .font(.footnote).foregroundStyle(Color.gold).padding(.bottom, 10)
             }
             filters

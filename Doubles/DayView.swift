@@ -67,6 +67,10 @@ struct DayView: View {
                 Spacer()
                 Text("参加中 \(session.active.count)人").bold().foregroundStyle(Color.gold)
             }
+            if session.mode != .simple {
+                Text("\(session.mode.title)モード").font(.subheadline.bold()).foregroundStyle(Color.gold)
+                LevelLegend(cards: session.active)
+            }
             Text("白い札は参加中、取り消し線の札は退出済みです。")
                 .font(.footnote).foregroundStyle(Color.mintText)
             DeckGrid(active: session.active, retired: Set(session.participants).subtracting(session.active))

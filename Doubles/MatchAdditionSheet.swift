@@ -94,6 +94,10 @@ struct MatchAdditionSheet: View {
     }
 
     private func allocationText(_ addition: MatchAddition) -> Text {
+        if session.mode == .separate {
+            let red = addition.plan.redMatches
+            return Text("初心者\(red)試合、経験者\(addition.matchCount - red)試合")
+        }
         let (base, extra) = addition.allocation
         if base == 0 { return Text("\(extra)人が1試合") }
         if extra == 0 { return Text("全員が\(base)試合") }
