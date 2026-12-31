@@ -8,11 +8,13 @@ struct DayView: View {
     private enum Tab: String, CaseIterable {
         case cards = "カード"
         case matches = "試合一覧"
+        case results = "結果"
 
         var icon: String {
             switch self {
             case .cards: "rectangle.on.rectangle.angled"
             case .matches: "list.bullet"
+            case .results: "chart.bar.fill"
             }
         }
     }
@@ -28,6 +30,8 @@ struct DayView: View {
                     cards
                 case .matches:
                     MatchListView(session: session, save: save)
+                case .results:
+                    ResultsView(session: session)
                 }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
