@@ -61,8 +61,14 @@ struct MatchListView: View {
             let other: Side = match.winner == .left ? .right : .left
             let label = match.team(other).map(\.shortName).joined(separator: "・")
             Button("\(label)の勝ちに変更") { record(other, for: match.id) }
-            Button("未入力に戻す", role: .destructive) { record(nil, for: match.id) }
+            if session.canClearResult(match.id) {
+                Button("未入力に戻す", role: .destructive) { record(nil, for: match.id) }
+            }
             Button("キャンセル", role: .cancel) {}
+        } message: { match in
+            if !session.canClearResult(match.id) {
+                Text("試合を保留している間は勝者のみ変更できます。")
+            }
         }
     }
 

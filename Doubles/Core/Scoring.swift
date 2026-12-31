@@ -14,11 +14,17 @@ struct Standing: Identifiable, Equatable, Sendable {
 
 struct ScoreEdit: Equatable {
     let matchID: Int
+    let players: [Card]
     let previous: Side?
     let current: Side?
 }
 
 extension Session {
+    func canClearResult(_ id: Int) -> Bool {
+        guard let pausedFrom else { return true }
+        return id < pausedFrom
+    }
+
     // The list of matches is the only record of wins. Corrections and undo need
     // no separate adjustments to per-player totals.
     var standings: [Standing] {
@@ -40,15 +46,18 @@ extension Session {
     @discardableResult
     mutating func setWinner(_ winner: Side?, for id: Int) -> ScoreEdit? {
         guard let index = matches.firstIndex(where: { $0.id == id }),
-              !isPaused(matches[index]), matches[index].winner != winner else { return nil }
-        let edit = ScoreEdit(matchID: id, previous: matches[index].winner, current: winner)
+              !isPaused(matches[index]), matches[index].winner != winner,
+              winner != nil || canClearResult(id) else { return nil }
+        let edit = ScoreEdit(matchID: id, players: matches[index].players,
+                             previous: matches[index].winner, current: winner)
         matches[index].winner = winner
         return edit
     }
 
     mutating func undo(_ edit: ScoreEdit) {
         guard let i = matches.firstIndex(where: { $0.id == edit.matchID }),
-              matches[i].winner == edit.current else { return }
+              matches[i].players == edit.players, matches[i].winner == edit.current,
+              !isPaused(matches[i]), edit.previous != nil || canClearResult(edit.matchID) else { return }
         matches[i].winner = edit.previous
     }
 }
