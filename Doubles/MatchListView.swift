@@ -113,11 +113,13 @@ struct MatchListView: View {
             }
             .background(.black.opacity(0.22), in: RoundedRectangle(cornerRadius: 11))
             .overlay { RoundedRectangle(cornerRadius: 11).stroke(.white.opacity(0.18)) }
-            Label(pending == 0 ? "記録済みのペアをタップして訂正" : "勝ったペアをタップ",
-                  systemImage: "hand.tap")
-                .font(.footnote.weight(.medium))
-                .foregroundStyle(Color.mintText)
-                .padding(.vertical, 10)
+            if !pendingOnly || pending > 0 {
+                Label(pending == 0 ? "記録済みのペアをタップして訂正" : "勝ったペアをタップ",
+                      systemImage: "hand.tap")
+                    .font(.footnote.weight(.medium))
+                    .foregroundStyle(Color.mintText)
+                    .padding(.vertical, 10)
+            }
             Divider()
         }
     }
@@ -147,7 +149,7 @@ struct MatchListView: View {
 
     private func matchRow(_ match: Match) -> some View {
         VStack(spacing: 0) {
-            HStack(spacing: 5) {
+            HStack(spacing: 8) {
                 Text(verbatim: String(format: "%02d", match.id))
                     .font(.caption.bold()).monospacedDigit()
                     .foregroundStyle(Color.mintText)
@@ -160,7 +162,8 @@ struct MatchListView: View {
                     team(match, .right)
                 }
             }
-            .padding(.vertical, 10)
+            .padding(.trailing, 6)
+            .padding(.vertical, 12)
             Divider()
         }
     }
