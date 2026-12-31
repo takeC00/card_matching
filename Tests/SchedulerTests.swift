@@ -52,4 +52,12 @@ struct SchedulerTests {
     @Test func noRemainingGames() {
         #expect(Scheduler.generate(counts: [:], numbers: [], keeping: []).isEmpty)
     }
+
+    @Test func maximumSchedule() {
+        let matches = Scheduler.initial(playerCount: 52, gamesPerPlayer: 99)
+        let counts = Dictionary(grouping: matches.flatMap(\.players), by: { $0 }).mapValues(\.count)
+        #expect(matches.count == 1_287)
+        #expect(matches.allSatisfy { Set($0.players).count == 4 })
+        #expect(Card.deck.allSatisfy { counts[$0] == 99 })
+    }
 }

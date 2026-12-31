@@ -121,7 +121,9 @@ private struct Counter: View {
     }
 
     private func adjust(_ step: Int) -> some View {
-        Button { value += step } label: {
+        Button {
+            if range.contains(value + step) { value += step }
+        } label: {
             Image(systemName: step < 0 ? "minus" : "plus")
                 .font(.title3.weight(.semibold))
                 .frame(width: 48, height: 48)
