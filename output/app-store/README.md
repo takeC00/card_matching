@@ -4,6 +4,22 @@
 
 上はiPhoneでの見え方を確認するためのモックアップです。[Appleの掲載例](https://developer.apple.com/jp/news/?id=ljpl7kyn)を参考に、アプリ名、仮のサブタイトル、検索語、ボタンを画面上に配置しました。これらの文字は元画像には含まれません。
 
+## 13インチiPad用スクリーンショット
+
+[![試合表の作成から戦績の共有までを紹介する5枚](ipad-13-preview.png)](ipad-13-preview.png)
+
+[PNG 5枚をまとめてダウンロード](../app-store-ipad-13.zip) ／ [Appleのスクリーンショット仕様](https://developer.apple.com/jp/help/app-store-connect/reference/app-information/screenshot-specifications/)
+
+現行のiPhone用アプリを13インチiPad Pro（M5）のシミュレータで操作し、互換表示のウインドウに見出しと背景を添えました。各画像は縦向きの2064 × 2752 pxで、透過のないRGB形式です。ZIPには以下の5枚だけが入っています。
+
+1. [ダブルスの試合表を自動で作成](ipad-13/01-schedule.png)
+2. [レベルに合わせてペアを決定](ipad-13/02-modes.png)
+3. [勝ったペアをタップで記録](ipad-13/03-matches.png)
+4. [未入力の試合をまとめて確認](ipad-13/04-pending.png)
+5. [みんなの戦績を画像でシェア](ipad-13/05-results.png)
+
+App Store Connectで13インチiPad用の画像を登録する場合は、ZIPを展開して番号順に選びます。iPad向けにアプリのレイアウトを変更した場合は、そのビルドで撮り直してください。
+
 ## 文字なしのイラスト3点
 
 [PNGをまとめてダウンロード](../app-store.zip)

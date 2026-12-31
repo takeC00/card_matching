@@ -124,6 +124,8 @@ MacにiPhoneの開発用証明書とプロファイルがある場合は、[Sign
 
 [App Store用のPNG 3点（ZIP）](output/app-store.zip) ／ [画像サイズとSVG原稿](output/app-store/README.md) ／ [縦長スクリーンショット案](output/brand/store-preview.png)
 
+[13インチiPad用スクリーンショット5枚（ZIP）](output/app-store-ipad-13.zip) ／ [5枚のプレビュー](output/app-store/ipad-13-preview.png)
+
 [アプリ内・Web用素材とスクリーンショット案](output/brand/README.md) ／ [関連素材のZIP](output/brand-assets.zip)
 
 ## 関連資料
