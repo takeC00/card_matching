@@ -29,7 +29,7 @@ struct DayView: View {
                 case .cards:
                     cards
                 case .matches:
-                    MatchListView(session: session, save: save)
+                    MatchListView(session: session, save: save) { tab = .results }
                 case .results:
                     ResultsView(session: session)
                 }

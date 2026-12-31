@@ -3,6 +3,8 @@ import SwiftUI
 struct MatchListView: View {
     let session: Session
     let save: (Session) -> Void
+    let showResults: () -> Void
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var pendingOnly = false
     @State private var last: ScoreEdit?
     @State private var correcting: Match?
@@ -36,7 +38,18 @@ struct MatchListView: View {
                     .font(.footnote).foregroundStyle(Color.gold).padding(.bottom, 10)
             }
             filters
-            matchList
+            VStack(spacing: 0) {
+                if pending == 0 {
+                    CompletionBanner(showResults: showResults)
+                        .padding(.vertical, 12)
+                        .transition(reduceMotion ? .opacity : .move(edge: .top).combined(with: .opacity))
+                }
+                matchList
+            }
+            .clipped()
+            .animation(reduceMotion ? .easeOut(duration: 0.2) : .spring(duration: 0.52, bounce: 0.16),
+                       value: pending == 0)
+            .sensoryFeedback(.success, trigger: pending == 0) { _, complete in complete }
             if let last {
                 undoBar(last)
             }
@@ -77,14 +90,10 @@ struct MatchListView: View {
             ScrollView {
                 LazyVStack(spacing: 0) {
                     if pendingOnly && pending == 0 {
-                        VStack(spacing: 18) {
-                            Image(systemName: "checkmark.circle.fill").font(.system(size: 44))
-                            Text("全試合の入力が完了しました").font(.headline)
-                            Button("すべての試合を表示") { pendingOnly = false }
-                                .buttonStyle(.bordered)
-                        }
-                        .foregroundStyle(Color.gold)
-                        .padding(.top, 54)
+                        Button("すべての試合を表示") { pendingOnly = false }
+                            .buttonStyle(.bordered)
+                            .foregroundStyle(Color.gold)
+                            .padding(.top, 16)
                     }
                     ForEach(pendingOnly ? session.matches.filter { $0.winner == nil } : session.matches) { match in
                         matchRow(match)
