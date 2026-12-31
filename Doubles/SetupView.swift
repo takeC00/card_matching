@@ -1,6 +1,8 @@
 import SwiftUI
 
 struct SetupView: View {
+    let start: (Session) -> Void
+    @State private var generating = false
     @State private var players = 10
     @State private var games = 4
     @State private var checkingDeck = false
@@ -24,7 +26,31 @@ struct SetupView: View {
                         .foregroundStyle(Color.mintText)
                         .frame(maxWidth: .infinity, alignment: .leading)
                     DeckGrid(active: Set(Card.deck.prefix(players)))
+                    Button {
+                        generating = true
+                        let count = players
+                        let perPerson = games
+                        Task {
+                            let schedule = await Task.detached(priority: .userInitiated) {
+                                Scheduler.initial(playerCount: count, gamesPerPlayer: perPerson)
+                            }.value
+                            let participants = Array(Card.deck.prefix(count))
+                            start(Session(date: .now, gamesPerPlayer: perPerson,
+                                          participants: participants, active: Set(participants),
+                                          matches: schedule))
+                        }
+                    } label: {
+                        if generating {
+                            ProgressView().tint(.ink)
+                        } else {
+                            Label("試合一覧を開く", systemImage: "list.bullet")
+                        }
+                    }
+                    .buttonStyle(PrimaryButton())
+                    .accessibilityIdentifier("startSession")
+                    .padding(.bottom, 16)
                 }
+                .disabled(generating)
                 .padding(.horizontal, 20)
             } else {
                 setup
