@@ -1,181 +1,327 @@
 // !$*UTF8*$!
 {
 	archiveVersion = 1;
-	classes = {};
-	objectVersion = 77;
+	classes = {
+	};
+	objectVersion = 71;
 	objects = {
-		DA0000000000000000000001 = {
+
+/* Begin PBXContainerItemProxy section */
+		DA000000000000000000003C /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = DA0000000000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = DA0000000000000000000064;
+			remoteInfo = Doubles;
+		};
+		DA0000000000000000000041 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = DA0000000000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = DA0000000000000000000064;
+			remoteInfo = Doubles;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		DA0000000000000000000004 /* Signing.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Signing.xcconfig; sourceTree = "<group>"; };
+		DA0000000000000000000066 /* Doubles.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Doubles.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		DA00000000000000000000CA /* DoublesUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = DoublesUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		DA000000000000000000012E /* DoublesTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = DoublesTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		DA0000000000000000000065 /* Doubles */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = Doubles; sourceTree = "<group>"; };
+		DA00000000000000000000C9 /* DoublesUITests */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = DoublesUITests; sourceTree = "<group>"; };
+		DA000000000000000000012D /* Tests */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = Tests; sourceTree = "<group>"; };
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		DA0000000000000000000068 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DA00000000000000000000CC /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DA0000000000000000000130 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		DA0000000000000000000002 = {
+			isa = PBXGroup;
+			children = (
+				DA0000000000000000000065 /* Doubles */,
+				DA00000000000000000000C9 /* DoublesUITests */,
+				DA000000000000000000012D /* Tests */,
+				DA0000000000000000000004 /* Signing.xcconfig */,
+				DA0000000000000000000003 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		DA0000000000000000000003 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				DA0000000000000000000066 /* Doubles.app */,
+				DA00000000000000000000CA /* DoublesUITests.xctest */,
+				DA000000000000000000012E /* DoublesTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		DA0000000000000000000064 /* Doubles */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = DA000000000000000000006E /* Build configuration list for PBXNativeTarget "Doubles" */;
+			buildPhases = (
+				DA0000000000000000000067 /* Sources */,
+				DA0000000000000000000068 /* Frameworks */,
+				DA0000000000000000000069 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				DA0000000000000000000065 /* Doubles */,
+			);
+			name = Doubles;
+			productName = Doubles;
+			productReference = DA0000000000000000000066 /* Doubles.app */;
+			productType = "com.apple.product-type.application";
+		};
+		DA00000000000000000000C8 /* DoublesUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = DA00000000000000000000D2 /* Build configuration list for PBXNativeTarget "DoublesUITests" */;
+			buildPhases = (
+				DA00000000000000000000CB /* Sources */,
+				DA00000000000000000000CC /* Frameworks */,
+				DA00000000000000000000CD /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				DA000000000000000000003D /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				DA00000000000000000000C9 /* DoublesUITests */,
+			);
+			name = DoublesUITests;
+			productName = DoublesUITests;
+			productReference = DA00000000000000000000CA /* DoublesUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		DA000000000000000000012C /* DoublesTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = DA0000000000000000000136 /* Build configuration list for PBXNativeTarget "DoublesTests" */;
+			buildPhases = (
+				DA000000000000000000012F /* Sources */,
+				DA0000000000000000000130 /* Frameworks */,
+				DA0000000000000000000131 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				DA0000000000000000000042 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				DA000000000000000000012D /* Tests */,
+			);
+			name = DoublesTests;
+			productName = DoublesTests;
+			productReference = DA000000000000000000012E /* DoublesTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		DA0000000000000000000001 /* Project object */ = {
 			isa = PBXProject;
-			attributes = { BuildIndependentTargetsInParallel = 1; LastUpgradeCheck = 2650; };
-			buildConfigurationList = DA000000000000000000000A;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastUpgradeCheck = 2650;
+			};
+			buildConfigurationList = DA000000000000000000000A /* Build configuration list for PBXProject "Doubles" */;
 			compatibilityVersion = "Xcode 16.0";
 			developmentRegion = ja;
-			knownRegions = (ja, en, Base);
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				ja,
+				en,
+				Base,
+			);
 			mainGroup = DA0000000000000000000002;
-			productRefGroup = DA0000000000000000000003;
+			productRefGroup = DA0000000000000000000003 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
-			targets = (DA0000000000000000000064, DA00000000000000000000C8, DA000000000000000000012C, );
+			targets = (
+				DA0000000000000000000064 /* Doubles */,
+				DA00000000000000000000C8 /* DoublesUITests */,
+				DA000000000000000000012C /* DoublesTests */,
+			);
 		};
-		DA0000000000000000000002 = {
-			isa = PBXGroup; children = (DA0000000000000000000065, DA00000000000000000000C9, DA000000000000000000012D, DA0000000000000000000004, DA0000000000000000000003, ); sourceTree = "<group>";
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		DA0000000000000000000069 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
 		};
-		DA0000000000000000000004 = {
-			isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Signing.xcconfig; sourceTree = "<group>";
+		DA00000000000000000000CD /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
 		};
-		DA0000000000000000000003 = {
-			isa = PBXGroup; children = (DA0000000000000000000066, DA00000000000000000000CA, DA000000000000000000012E, ); name = Products; sourceTree = "<group>";
+		DA0000000000000000000131 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
 		};
-		DA000000000000000000000A = {
-			isa = XCConfigurationList; buildConfigurations = (DA000000000000000000000B, DA000000000000000000000C, ); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release;
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		DA0000000000000000000067 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
 		};
-		DA000000000000000000000B = {
+		DA00000000000000000000CB /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DA000000000000000000012F /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		DA000000000000000000003D /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = DA0000000000000000000064 /* Doubles */;
+			targetProxy = DA000000000000000000003C /* PBXContainerItemProxy */;
+		};
+		DA0000000000000000000042 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = DA0000000000000000000064 /* Doubles */;
+			targetProxy = DA0000000000000000000041 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		DA000000000000000000000B /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = DA0000000000000000000004;
+			baseConfigurationReference = DA0000000000000000000004 /* Signing.xcconfig */;
 			buildSettings = {
 				CLANG_ENABLE_MODULES = YES;
 				CLANG_ENABLE_OBJC_ARC = YES;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = Q5T7BZU4MX;
+				ENABLE_TESTABILITY = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				SDKROOT = iphoneos;
-				SWIFT_VERSION = 6.0;
-				STRING_CATALOG_GENERATE_SYMBOLS = YES;
-				DEBUG_INFORMATION_FORMAT = dwarf;
-				ENABLE_TESTABILITY = YES;
 				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
 			};
 			name = Debug;
 		};
-		DA000000000000000000000C = {
+		DA000000000000000000000C /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = DA0000000000000000000004;
+			baseConfigurationReference = DA0000000000000000000004 /* Signing.xcconfig */;
 			buildSettings = {
 				CLANG_ENABLE_MODULES = YES;
 				CLANG_ENABLE_OBJC_ARC = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = Q5T7BZU4MX;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				SDKROOT = iphoneos;
-				SWIFT_VERSION = 6.0;
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
-				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_VERSION = 6.0;
 				VALIDATE_PRODUCT = YES;
 			};
 			name = Release;
 		};
-		DA0000000000000000000065 = {
-			isa = PBXFileSystemSynchronizedRootGroup; path = Doubles; sourceTree = "<group>";
-		};
-		DA0000000000000000000066 = {
-			isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Doubles.app; sourceTree = BUILT_PRODUCTS_DIR;
-		};
-		DA0000000000000000000067 = {
-			isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0;
-		};
-		DA0000000000000000000068 = {
-			isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0;
-		};
-		DA0000000000000000000069 = {
-			isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0;
-		};
-		DA0000000000000000000064 = {
-			isa = PBXNativeTarget;
-			buildConfigurationList = DA000000000000000000006E;
-			buildPhases = (DA0000000000000000000067, DA0000000000000000000068, DA0000000000000000000069, );
-			buildRules = ();
-			dependencies = ();
-			fileSystemSynchronizedGroups = (DA0000000000000000000065, );
-			name = Doubles;
-			productName = Doubles;
-			productReference = DA0000000000000000000066;
-			productType = "com.apple.product-type.application";
-		};
-		DA000000000000000000006E = {
-			isa = XCConfigurationList; buildConfigurations = (DA000000000000000000006F, DA0000000000000000000070, ); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release;
-		};
-		DA000000000000000000006F = {
+		DA000000000000000000006F /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = jp.takeC00.Doubles;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
-				SUPPORTS_MACCATALYST = NO;
-				TARGETED_DEVICE_FAMILY = 1;
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				INFOPLIST_KEY_CFBundleDisplayName = "トランプdeダブルス♦️♠️";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.sports";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = jp.takeC00.Doubles;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Debug;
 		};
-		DA0000000000000000000070 = {
+		DA0000000000000000000070 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = jp.takeC00.Doubles;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
-				SUPPORTS_MACCATALYST = NO;
-				TARGETED_DEVICE_FAMILY = 1;
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				INFOPLIST_KEY_CFBundleDisplayName = "トランプdeダブルス♦️♠️";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.sports";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = jp.takeC00.Doubles;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Release;
 		};
-		DA00000000000000000000C9 = {
-			isa = PBXFileSystemSynchronizedRootGroup; path = DoublesUITests; sourceTree = "<group>";
-		};
-		DA00000000000000000000CA = {
-			isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = DoublesUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR;
-		};
-		DA00000000000000000000CB = {
-			isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0;
-		};
-		DA00000000000000000000CC = {
-			isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0;
-		};
-		DA00000000000000000000CD = {
-			isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0;
-		};
-		DA000000000000000000003C = {
-			isa = PBXContainerItemProxy; containerPortal = DA0000000000000000000001; proxyType = 1; remoteGlobalIDString = DA0000000000000000000064; remoteInfo = Doubles;
-		};
-		DA000000000000000000003D = {
-			isa = PBXTargetDependency; target = DA0000000000000000000064; targetProxy = DA000000000000000000003C;
-		};
-		DA00000000000000000000C8 = {
-			isa = PBXNativeTarget;
-			buildConfigurationList = DA00000000000000000000D2;
-			buildPhases = (DA00000000000000000000CB, DA00000000000000000000CC, DA00000000000000000000CD, );
-			buildRules = ();
-			dependencies = (DA000000000000000000003D, );
-			fileSystemSynchronizedGroups = (DA00000000000000000000C9, );
-			name = DoublesUITests;
-			productName = DoublesUITests;
-			productReference = DA00000000000000000000CA;
-			productType = "com.apple.product-type.bundle.ui-testing";
-		};
-		DA00000000000000000000D2 = {
-			isa = XCConfigurationList; buildConfigurations = (DA00000000000000000000D3, DA00000000000000000000D4, ); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release;
-		};
-		DA00000000000000000000D3 = {
+		DA00000000000000000000D3 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
@@ -191,7 +337,7 @@
 			};
 			name = Debug;
 		};
-		DA00000000000000000000D4 = {
+		DA00000000000000000000D4 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
@@ -207,45 +353,10 @@
 			};
 			name = Release;
 		};
-		DA000000000000000000012D = {
-			isa = PBXFileSystemSynchronizedRootGroup; path = Tests; sourceTree = "<group>";
-		};
-		DA000000000000000000012E = {
-			isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = DoublesTests.xctest; sourceTree = BUILT_PRODUCTS_DIR;
-		};
-		DA000000000000000000012F = {
-			isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0;
-		};
-		DA0000000000000000000130 = {
-			isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0;
-		};
-		DA0000000000000000000131 = {
-			isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0;
-		};
-		DA0000000000000000000041 = {
-			isa = PBXContainerItemProxy; containerPortal = DA0000000000000000000001; proxyType = 1; remoteGlobalIDString = DA0000000000000000000064; remoteInfo = Doubles;
-		};
-		DA0000000000000000000042 = {
-			isa = PBXTargetDependency; target = DA0000000000000000000064; targetProxy = DA0000000000000000000041;
-		};
-		DA000000000000000000012C = {
-			isa = PBXNativeTarget;
-			buildConfigurationList = DA0000000000000000000136;
-			buildPhases = (DA000000000000000000012F, DA0000000000000000000130, DA0000000000000000000131, );
-			buildRules = ();
-			dependencies = (DA0000000000000000000042, );
-			fileSystemSynchronizedGroups = (DA000000000000000000012D, );
-			name = DoublesTests;
-			productName = DoublesTests;
-			productReference = DA000000000000000000012E;
-			productType = "com.apple.product-type.bundle.unit-test";
-		};
-		DA0000000000000000000136 = {
-			isa = XCConfigurationList; buildConfigurations = (DA0000000000000000000137, DA0000000000000000000138, ); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release;
-		};
-		DA0000000000000000000137 = {
+		DA0000000000000000000137 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -256,13 +367,13 @@
 				SUPPORTS_MACCATALYST = NO;
 				TARGETED_DEVICE_FAMILY = 1;
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Doubles.app/Doubles";
-				BUNDLE_LOADER = "$(TEST_HOST)";
 			};
 			name = Debug;
 		};
-		DA0000000000000000000138 = {
+		DA0000000000000000000138 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -273,10 +384,49 @@
 				SUPPORTS_MACCATALYST = NO;
 				TARGETED_DEVICE_FAMILY = 1;
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Doubles.app/Doubles";
-				BUNDLE_LOADER = "$(TEST_HOST)";
 			};
 			name = Release;
 		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		DA000000000000000000000A /* Build configuration list for PBXProject "Doubles" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				DA000000000000000000000B /* Debug */,
+				DA000000000000000000000C /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		DA000000000000000000006E /* Build configuration list for PBXNativeTarget "Doubles" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				DA000000000000000000006F /* Debug */,
+				DA0000000000000000000070 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		DA00000000000000000000D2 /* Build configuration list for PBXNativeTarget "DoublesUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				DA00000000000000000000D3 /* Debug */,
+				DA00000000000000000000D4 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		DA0000000000000000000136 /* Build configuration list for PBXNativeTarget "DoublesTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				DA0000000000000000000137 /* Debug */,
+				DA0000000000000000000138 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
 	};
-	rootObject = DA0000000000000000000001;
+	rootObject = DA0000000000000000000001 /* Project object */;
 }

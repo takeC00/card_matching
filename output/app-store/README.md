@@ -8,11 +8,19 @@
 
 試合表の作成から戦績の共有まで、同じ5場面をiPhoneとiPadで撮影し、見出しと背景を添えました。[Appleのスクリーンショット仕様](https://developer.apple.com/jp/help/app-store-connect/reference/app-information/screenshot-specifications/)に合わせ、縦向きの透過なしRGB画像に仕上げています。App Store Connectでは、端末別のZIPを展開し、PNG 5枚を番号順に選んでください。
 
+### 6.3インチiPhone
+
+App Store Connectの「iPhone 6.1インチまたは6.3インチディスプレイ」欄には、iPhone 17 Proのシミュレータで撮影した以下の5枚を使えます。各画像は1206 × 2622 pxです。
+
+[![6.3インチiPhone用スクリーンショット5枚](iphone-6-3-preview.png)](iphone-6-3-preview.png)
+
+[6.3インチiPhone用PNG 5枚をダウンロード（ZIP）](../app-store-iphone-6-3.zip)
+
 ### 6.9インチiPhone
 
-[![iPhone用スクリーンショット5枚](iphone-6-9-preview.png)](iphone-6-9-preview.png)
+[![6.9インチiPhone用スクリーンショット5枚](iphone-6-9-preview.png)](iphone-6-9-preview.png)
 
-[iPhone用PNG 5枚をダウンロード（ZIP）](../app-store-iphone-6-9.zip)
+[6.9インチiPhone用PNG 5枚をダウンロード（ZIP）](../app-store-iphone-6-9.zip)
 
 iPhone 17 Pro Maxのシミュレータで撮影しました。各画像は1320 × 2868 pxです。
 
@@ -26,13 +34,13 @@ iPhone 17 Pro Maxのシミュレータで撮影しました。各画像は1320 �
 
 ### 1枚ずつ確認する
 
-| 順番 | 見出し | iPhone | iPad |
-| --- | --- | --- | --- |
-| 01 | ダブルスの試合表を自動で作成 | [PNG](iphone-6-9/01-schedule.png) | [PNG](ipad-13/01-schedule.png) |
-| 02 | レベルに合わせてペアを決定 | [PNG](iphone-6-9/02-modes.png) | [PNG](ipad-13/02-modes.png) |
-| 03 | 勝ったペアをタップで記録 | [PNG](iphone-6-9/03-matches.png) | [PNG](ipad-13/03-matches.png) |
-| 04 | 未入力の試合をまとめて確認 | [PNG](iphone-6-9/04-pending.png) | [PNG](ipad-13/04-pending.png) |
-| 05 | みんなの戦績を画像でシェア | [PNG](iphone-6-9/05-results.png) | [PNG](ipad-13/05-results.png) |
+| 順番 | 見出し | 6.3インチiPhone | 6.9インチiPhone | 13インチiPad |
+| --- | --- | --- | --- | --- |
+| 01 | ダブルスの試合表を自動で作成 | [PNG](iphone-6-3/01-schedule.png) | [PNG](iphone-6-9/01-schedule.png) | [PNG](ipad-13/01-schedule.png) |
+| 02 | レベルに合わせてペアを決定 | [PNG](iphone-6-3/02-modes.png) | [PNG](iphone-6-9/02-modes.png) | [PNG](ipad-13/02-modes.png) |
+| 03 | 勝ったペアをタップで記録 | [PNG](iphone-6-3/03-matches.png) | [PNG](iphone-6-9/03-matches.png) | [PNG](ipad-13/03-matches.png) |
+| 04 | 未入力の試合をまとめて確認 | [PNG](iphone-6-3/04-pending.png) | [PNG](iphone-6-9/04-pending.png) | [PNG](ipad-13/04-pending.png) |
+| 05 | みんなの戦績を画像でシェア | [PNG](iphone-6-3/05-results.png) | [PNG](iphone-6-9/05-results.png) | [PNG](ipad-13/05-results.png) |
 
 ## 文字なしのイラスト3点
 

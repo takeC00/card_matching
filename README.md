@@ -126,9 +126,12 @@ MacにiPhoneの開発用証明書とプロファイルがある場合は、[Sign
 
 ### App Store提出用スクリーンショット
 
+6.3インチ用のZIPを展開し、App Store Connectの「iPhone 6.1インチまたは6.3インチディスプレイ」欄にPNG 5枚を番号順に登録してください。
+
 | 端末 | 縦向きのサイズ（px） | PNG 5枚 | プレビュー |
 | --- | --- | --- | --- |
-| 6.9インチiPhone | 1320 × 2868 | [iPhone用ZIP](output/app-store-iphone-6-9.zip) | [5枚を確認](output/app-store/iphone-6-9-preview.png) |
+| 6.3インチiPhone | 1206 × 2622 | [6.3インチ用ZIP](output/app-store-iphone-6-3.zip) | [5枚を確認](output/app-store/iphone-6-3-preview.png) |
+| 6.9インチiPhone | 1320 × 2868 | [6.9インチ用ZIP](output/app-store-iphone-6-9.zip) | [5枚を確認](output/app-store/iphone-6-9-preview.png) |
 | 13インチiPad（互換表示） | 2064 × 2752 | [iPad用ZIP](output/app-store-ipad-13.zip) | [5枚を確認](output/app-store/ipad-13-preview.png) |
 
 [アプリ内・Web用素材](output/brand/README.md) ／ [関連素材のZIP](output/brand-assets.zip) ／ [スクリーンショットの初期案3枚](output/brand/store-preview.png)
