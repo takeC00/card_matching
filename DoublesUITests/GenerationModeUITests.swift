@@ -19,6 +19,14 @@ final class GenerationModeUITests: XCTestCase {
         add(image)
     }
 
+    private func assertSupportLinks(_ app: XCUIApplication) {
+        for id in ["supportLink", "privacyLink"] {
+            let link = app.descendants(matching: .any)[id].firstMatch
+            XCTAssertTrue(link.waitForExistence(timeout: 3), id)
+            XCTAssertTrue(link.isHittable, id)
+        }
+    }
+
     private func beginnerCount(_ team: XCUIElement) -> Int {
         let label = team.label
         let cards = label.components(separatedBy: "と")
@@ -35,6 +43,7 @@ final class GenerationModeUITests: XCTestCase {
         app.buttons["generationMode"].tap()
         XCTAssertTrue(app.buttons["mode-simple"].waitForExistence(timeout: 4))
         XCTAssertTrue(app.buttons["mode-simple"].isSelected)
+        assertSupportLinks(app)
         capture("modes")
         app.buttons["mode-balanced"].tap()
         XCTAssertTrue(app.buttons["初心者を減らす"].waitForExistence(timeout: 4))
@@ -74,5 +83,7 @@ final class GenerationModeUITests: XCTestCase {
         XCTAssertTrue(app.buttons["tab-カード"].waitForExistence(timeout: 8))
         app.buttons["tab-カード"].tap()
         XCTAssertTrue(app.staticTexts["レベル別モード"].waitForExistence(timeout: 4))
+        assertSupportLinks(app)
+        capture("cardsHelp")
     }
 }

@@ -53,13 +53,15 @@ struct ModeSheet: View {
                 .padding(.vertical, 12)
                 .padding(.horizontal, 2)
             }
+            Divider()
+            SupportLinks()
         }
         .padding(.horizontal, 18)
         .padding(.top, 16)
         .foregroundStyle(.white)
         .presentationBackground(Color.felt)
         .presentationDragIndicator(.visible)
-        .presentationDetents([.height(470), .large])
+        .presentationDetents([.height(515), .large])
     }
 
     private func modeButton(_ option: GenerationMode) -> some View {

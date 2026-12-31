@@ -61,7 +61,7 @@ struct DayView: View {
     }
 
     private var cards: some View {
-        VStack(alignment: .leading, spacing: 12) {
+        VStack(alignment: .leading, spacing: 8) {
             HStack {
                 Text("使うカード").font(.title.bold())
                 Spacer()
@@ -84,6 +84,7 @@ struct DayView: View {
                 Button("消去して作り直す", role: .destructive, action: reset)
                 Button("キャンセル", role: .cancel) {}
             }
+            SupportLinks()
         }
         .padding(.horizontal, 20)
         .padding(.top, 14)
