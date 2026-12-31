@@ -30,12 +30,6 @@ struct RosterChange: Sendable {
             next.active.subtract(cards)
         }
 
-        // When a second edit starts earlier, not everyone may have arrived yet.
-        let first = pending.first?.id ?? from
-        let ready = next.active.lazy.filter { next.joinedFrom[$0, default: 1] <= first }.count
-        next.pausedFrom = ready < 4 ? from : nil
-        draft = next
-
         // Players added during a pause have no slots until play resumes.
         var entering = action == .join ? cards : []
         if session.pausedFrom != nil {
@@ -43,12 +37,40 @@ struct RosterChange: Sendable {
             entering.formUnion(unseen.filter { next.joinedFrom[$0] == from })
         }
         arrivals = entering
-        let missing = max(0, 4 - ready)
-        let canResume = unused.subtracting(cards).count >= missing
+
+        // When a second edit starts earlier, not everyone may have arrived yet.
+        let first = pending.first?.id ?? from
+        let ready = next.active.filter { next.joinedFrom[$0, default: 1] <= first }
+        let remaining = unused.subtracting(cards)
+        let canResume: Bool
+        if next.mode == .separate {
+            // 同じ色の4人で1試合。赤と黒の新規参加者で最後の1枠を共有できない。
+            var missing = 0
+            var neededGames = 0
+            var enoughCards = true
+            for red in [true, false] {
+                let count = ready.filter { $0.isRed == red }.count
+                let total = next.active.filter { $0.isRed == red }.count
+                let shortage = count == 0 && !(1...3).contains(total) ? 0 : max(0, 4 - count)
+                missing += shortage
+                neededGames += (entering.filter { $0.isRed == red }.count + shortage + 3) / 4
+                if shortage > remaining.filter({ $0.isRed == red }).count { enoughCards = false }
+            }
+            if ready.isEmpty && missing == 0 {
+                enoughCards = [true, false].contains { red in remaining.filter { $0.isRed == red }.count >= 4 }
+            }
+            next.pausedFrom = missing > 0 || ready.isEmpty ? from : nil
+            canResume = enoughCards && neededGames <= pending.count
+        } else {
+            let missing = max(0, 4 - ready.count)
+            next.pausedFrom = missing > 0 ? from : nil
+            canResume = remaining.count >= missing && entering.count + missing <= 4 * pending.count
+        }
+        draft = next
         isValid = !cards.isEmpty && cards.isSubset(of: available)
             && session.matches.contains { $0.id == from } && !pending.isEmpty
             && (session.pausedFrom == nil || session.pausedFrom == from)
-            && canResume && arrivals.count + missing <= 4 * pending.count
+            && canResume
     }
 
     func applying() -> Session? {
@@ -59,6 +81,7 @@ struct RosterChange: Sendable {
         var schedule = fixed
         let newcomers = arrivals.shuffled()
         let reserved = arrivalSlots()
+        var required = arrivals
         var start = 0
         var assigned = 0
 
@@ -70,6 +93,26 @@ struct RosterChange: Sendable {
             let boundary = draft.joinedFrom.values.filter { $0 > number }.min() ?? Int.max
             let group = pending[start...].prefix { $0.id < boundary }
             let end = start + group.count
+            if draft.mode == .separate {
+                // 後から参加した色は4人そろった区間から組む。新規参加者は色ごとに出番を確保する。
+                var playable = Set<Card>()
+                var selected = Set<Card>()
+                var slots = group.count
+                for red in [true, false] {
+                    let level = eligible.filter { $0.isRed == red }
+                    guard level.count >= 4 else { continue }
+                    playable.formUnion(level)
+                    let entrants = required.intersection(level).prefix(slots * 4)
+                    selected.formUnion(entrants)
+                    slots -= (entrants.count + 3) / 4
+                }
+                guard let plan = SchedulePlan(players: playable, mode: .separate, total: group.count,
+                                             keeping: schedule, required: selected) else { return nil }
+                schedule += plan.generate(numbers: group.map(\.id), keeping: schedule)
+                required.subtract(selected)
+                start = end
+                continue
+            }
             var counts = [Card: Int]()
             for match in group {
                 for player in match.players where eligible.contains(player) {
@@ -84,7 +127,8 @@ struct RosterChange: Sendable {
             assigned = limit
             guard rebalance(&counts, eligible: eligible, games: group.count, extras: &result.extraCounts) else { return nil }
 
-            schedule += Scheduler.generate(counts: counts, numbers: group.map(\.id), keeping: schedule)
+            schedule += Scheduler.generate(counts: counts, numbers: group.map(\.id), keeping: schedule,
+                                           balanced: draft.mode == .balanced)
             start = end
         }
         result.matches = schedule.sorted { $0.id < $1.id }
