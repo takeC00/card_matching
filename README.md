@@ -4,6 +4,14 @@
 
 朝に引いたトランプ1枚を、その日の選手番号として使うダブルス用アプリです。幹事が**参加人数と1人あたりの試合数**を入力すると、ペアと対戦相手を自動で決めます。試合ごとに勝ったペアをタップするだけで、カード別の戦績を集計できます。
 
+## サポートとプライバシー
+
+[使い方とお問い合わせ](https://takec00.github.io/card_matching/) ／ [プライバシーポリシー](https://takec00.github.io/card_matching/privacy.html)
+
+アプリからは、試合表を作成する前はトップ右上の歯車、作成後は「カード」タブの下部から開けます。GitHub Issuesへの投稿は公開されるため、個人情報は記載しないでください。
+
+公開用ページは、このリポジトリの [`gh-pages` ブランチ](https://github.com/takeC00/card_matching/tree/gh-pages)のルートで管理しています。サポートは `index.html`、プライバシーポリシーは `privacy.html` を更新します。
+
 ## iPhoneアプリの起動
 
 1. Xcodeで [Doubles.xcodeproj](Doubles.xcodeproj) を開きます。フォルダを開いて「Doubles-Package」と表示されたときは、ロジック検証用のパッケージが選ばれています。
