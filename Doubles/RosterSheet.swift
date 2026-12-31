@@ -131,14 +131,7 @@ struct RosterSheet: View {
             CardFace(card: card, size: 18)
                 .frame(maxWidth: .infinity, minHeight: 44)
                 .background(chosen ? Color.paper : .mintText, in: RoundedRectangle(cornerRadius: 7))
-                .overlay(alignment: .topTrailing) {
-                    if chosen {
-                        RoundedRectangle(cornerRadius: 10).stroke(Color.gold, lineWidth: 2).padding(-3)
-                        Image(systemName: "checkmark.circle.fill")
-                            .foregroundStyle(Color.ink, Color.gold)
-                            .background(Color.gold, in: Circle()).offset(x: 5, y: -7)
-                    }
-                }
+                .selectionMark(chosen)
         }
         .buttonStyle(.plain)
         .accessibilityAddTraits(chosen ? .isSelected : [])

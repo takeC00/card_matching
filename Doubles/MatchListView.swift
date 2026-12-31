@@ -185,16 +185,7 @@ struct MatchListView: View {
             .padding(.horizontal, 3)
             .frame(maxWidth: .infinity, minHeight: 44)
             .background(won || match.winner == nil ? Color.paper : Color.mintText, in: RoundedRectangle(cornerRadius: 8))
-            .overlay(alignment: .topTrailing) {
-                if won {
-                    RoundedRectangle(cornerRadius: 11).stroke(Color.gold, lineWidth: 2.5).padding(-3.5)
-                    Image(systemName: "checkmark").font(.caption.bold())
-                        .foregroundStyle(Color.ink)
-                        .frame(width: 20, height: 20).background(Color.gold, in: Circle())
-                        .overlay { Circle().stroke(Color.felt, lineWidth: 1.5) }
-                        .offset(x: 5, y: -10)
-                }
-            }
+            .selectionMark(won)
         }
         .buttonStyle(.plain)
         .accessibilityLabel("第\(match.id)試合 " + cards.map(\.spokenName).joined(separator: "と"))

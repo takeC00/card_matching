@@ -32,6 +32,7 @@ struct FeltBackground: View {
 struct CardFace: View {
     let card: Card
     var size: CGFloat = 17
+    var color: Color?
 
     var body: some View {
         HStack(spacing: 4) {
@@ -42,9 +43,33 @@ struct CardFace: View {
         }
         .lineLimit(1)
         .minimumScaleFactor(0.69)
-        .foregroundStyle(card.isRed ? Color.suitRed : .ink)
+        .foregroundStyle(color ?? (card.isRed ? Color.suitRed : .ink))
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(card.spokenName)
+    }
+}
+
+extension View {
+    func selectionMark(_ selected: Bool) -> some View {
+        overlay {
+            if selected {
+                RoundedRectangle(cornerRadius: 11)
+                    .stroke(Color.gold, lineWidth: 2.5)
+                    .padding(-3)
+            }
+        }
+        .overlay(alignment: .topTrailing) {
+            if selected {
+                Image(systemName: "checkmark")
+                    .font(.system(size: 12, weight: .bold))
+                    .foregroundStyle(Color.ink)
+                    .frame(width: 20, height: 20)
+                    .background(Color.gold, in: Circle())
+                    .overlay { Circle().stroke(Color.felt, lineWidth: 1.5) }
+                    .offset(x: 4, y: -9)
+                    .accessibilityHidden(true)
+            }
+        }
     }
 }
 

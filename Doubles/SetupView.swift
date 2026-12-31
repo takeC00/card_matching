@@ -143,21 +143,12 @@ struct DeckGrid: View {
                 ForEach(Card.deck) { card in
                     let used = active.contains(card)
                     let left = retired.contains(card)
-                    CardFace(card: card, size: 18)
-                        .opacity(used ? 1 : 0)
+                    CardFace(card: card, size: 18, color: used ? nil : Color.mintText.opacity(left ? 1 : 0.65))
+                        .strikethrough(left)
                         .padding(.horizontal, 2)
                         .frame(maxWidth: .infinity, minHeight: 32)
                         .background(used ? Color.paper : Color.white.opacity(0.08),
                                     in: RoundedRectangle(cornerRadius: 6))
-                        .overlay {
-                            if !used {
-                                Text(verbatim: card.suit + "\u{FE0E}  " + card.rank)
-                                    .font(.system(size: 17, weight: .bold, design: .serif))
-                                    .foregroundStyle(Color.mintText.opacity(left ? 1 : 0.65))
-                                    .strikethrough(left)
-                                    .accessibilityHidden(true)
-                            }
-                        }
                         .accessibilityValue(used ? "使用中" : left ? "退出済み" : "未使用")
                 }
             }
