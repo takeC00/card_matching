@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" role="img" aria-labelledby="title">
+<title id="title">トランプdeダブルス♦️♠️　ダブルエース</title>
+<defs>
+<linearGradient id="table" x1=".15" y1="0" x2=".69" y2="1">
+<stop offset="0" stop-color="#12634e"/>
+<stop offset="0.3333333333333333" stop-color="#094d3d"/>
+<stop offset="0.6666666666666666" stop-color="#033c32"/>
+<stop offset="1" stop-color="#02312b"/>
+</linearGradient>
+<linearGradient id="card" x1="0" y1="0" x2=".33" y2="1">
+<stop offset="0" stop-color="#ffffff"/>
+<stop offset="0.5" stop-color="#fffef7"/>
+<stop offset="1" stop-color="#fff7e6"/>
+</linearGradient>
+<linearGradient id="red" x1="0" y1="0" x2=".33" y2="1">
+<stop offset="0" stop-color="#ec3b4d"/>
+<stop offset="0.5" stop-color="#c61f38"/>
+<stop offset="1" stop-color="#b61e38"/>
+</linearGradient>
+<linearGradient id="ink" x1="0" y1="0" x2=".33" y2="1">
+<stop offset="0" stop-color="#154339"/>
+<stop offset="0.5" stop-color="#122823"/>
+<stop offset="1" stop-color="#071e1a"/>
+</linearGradient>
+<linearGradient id="rim" x1=".07" y1=".1" x2=".87" y2=".9">
+<stop offset="0" stop-color="#dec590"/>
+<stop offset="0.5" stop-color="#fff0c7"/>
+<stop offset="1" stop-color="#d6ad62"/>
+</linearGradient>
+<linearGradient id="paperEdge" x1=".1" y1=".15" x2=".8" y2=".14">
+<stop offset="0" stop-color="#cbac74"/>
+<stop offset="0.5" stop-color="#f9e6b3"/>
+<stop offset="1" stop-color="#cfac67"/>
+</linearGradient>
+<filter id="shadow" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
+<feGaussianBlur stdDeviation="21"/>
+</filter>
+<filter id="soft" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
+<feGaussianBlur stdDeviation="9"/>
+</filter>
+<radialGradient id="glow" cx=".2" cy="0" r="1">
+<stop stop-color="#1f9061" stop-opacity=".26"/>
+<stop offset="1" stop-color="#38885d" stop-opacity="0"/>
+</radialGradient>
+</defs>
+<rect x="0" y="0" width="1024" height="1024" rx="0" fill="url(#table)" />
+<rect x="0" y="0" width="1024" height="1024" rx="0" fill="url(#glow)" />
+<g opacity=".128" stroke="#afd9b2" fill="none" stroke-width="3">
+<circle cx="834" cy="62" r="380"/>
+<circle cx="834" cy="62" r="423"/>
+<circle cx="834" cy="62" r="466"/>
+<circle cx="834" cy="62" r="509"/>
+<circle cx="834" cy="62" r="552"/>
+<circle cx="834" cy="62" r="595"/>
+<circle cx="834" cy="62" r="638"/>
+<circle cx="834" cy="62" r="681"/>
+<circle cx="834" cy="62" r="724"/>
+</g>
+<g transform="translate(362 492) rotate(-15)" >
+<g transform="translate(0 29)" opacity="0.54" filter="url(#shadow)">
+<rect x="-207" y="-292" width="414" height="584" rx="45" fill="#011e18" />
+</g>
+<g transform="translate(0 15)" opacity="0.4" filter="url(#soft)">
+<rect x="-207" y="-292" width="414" height="584" rx="45" fill="#011e18" />
+</g>
+<rect x="-207" y="-280" width="414" height="584" rx="45" fill="url(#paperEdge)" />
+<rect x="-207" y="-292" width="414" height="584" rx="45" fill="url(#card)" stroke="#fffdf4" stroke-width="4" />
+<rect x="-189" y="-274" width="378" height="548" rx="31" fill="none" stroke="url(#rim)" stroke-width="5" />
+<path d="M0 88C6 87 10 85 13 78L44 0H57L90 79Q93 87 100 88V96H56V88Q69 87 65 77L61 65H31L27 77Q23 87 37 88V96H0ZM35 55H57L46 25Z" transform="translate(-168 -253) scale(.83)" fill-rule="evenodd" fill="url(#red)"/>
+<path d="M11 0 20.4 12 11 24 1.6 12Z" transform="translate(-127 -128) rotate(0) scale(2.59091 2.62500) translate(-11 -12)" fill="url(#red)" />
+<g transform="rotate(180)" >
+<path d="M0 88C6 87 10 85 13 78L44 0H57L90 79Q93 87 100 88V96H56V88Q69 87 65 77L61 65H31L27 77Q23 87 37 88V96H0ZM35 55H57L46 25Z" transform="translate(-168 -253) scale(.83)" fill-rule="evenodd" fill="url(#red)"/>
+<path d="M11 0 20.4 12 11 24 1.6 12Z" transform="translate(-127 -128) rotate(0) scale(2.59091 2.62500) translate(-11 -12)" fill="url(#red)" />
+</g>
+<path d="M11 0 20.4 12 11 24 1.6 12Z" transform="translate(-50 0) rotate(0) scale(11.22727 11.50000) translate(-11 -12)" fill="url(#red)" />
+</g>
+<g transform="translate(663 517) rotate(13)" >
+<g transform="translate(0 29)" opacity="0.54" filter="url(#shadow)">
+<rect x="-207" y="-292" width="414" height="584" rx="45" fill="#011e18" />
+</g>
+<g transform="translate(0 15)" opacity="0.4" filter="url(#soft)">
+<rect x="-207" y="-292" width="414" height="584" rx="45" fill="#011e18" />
+</g>
+<rect x="-207" y="-280" width="414" height="584" rx="45" fill="url(#paperEdge)" />
+<rect x="-207" y="-292" width="414" height="584" rx="45" fill="url(#card)" stroke="#fffdf4" stroke-width="4" />
+<rect x="-189" y="-274" width="378" height="548" rx="31" fill="none" stroke="url(#rim)" stroke-width="5" />
+<path d="M0 88C6 87 10 85 13 78L44 0H57L90 79Q93 87 100 88V96H56V88Q69 87 65 77L61 65H31L27 77Q23 87 37 88V96H0ZM35 55H57L46 25Z" transform="translate(-168 -253) scale(.83)" fill-rule="evenodd" fill="url(#ink)"/>
+<path d="M11 .4C10 3 0 9 .6 14.4c.4 4.4 5.5 6.4 9.3 2.8-.3 3.1-1.9 5.1-4.2 6.3h10.6c-2.3-1.2-3.9-3.2-4.2-6.3 3.8 3.6 8.9 1.6 9.3-2.8C22 9 12 3 11 .4Z" transform="translate(-127 -128) rotate(0) scale(2.59091 2.62500) translate(-11 -12)" fill="url(#ink)" />
+<g transform="rotate(180)" >
+<path d="M0 88C6 87 10 85 13 78L44 0H57L90 79Q93 87 100 88V96H56V88Q69 87 65 77L61 65H31L27 77Q23 87 37 88V96H0ZM35 55H57L46 25Z" transform="translate(-168 -253) scale(.83)" fill-rule="evenodd" fill="url(#ink)"/>
+<path d="M11 .4C10 3 0 9 .6 14.4c.4 4.4 5.5 6.4 9.3 2.8-.3 3.1-1.9 5.1-4.2 6.3h10.6c-2.3-1.2-3.9-3.2-4.2-6.3 3.8 3.6 8.9 1.6 9.3-2.8C22 9 12 3 11 .4Z" transform="translate(-127 -128) rotate(0) scale(2.59091 2.62500) translate(-11 -12)" fill="url(#ink)" />
+</g>
+<path d="M11 .4C10 3 0 9 .6 14.4c.4 4.4 5.5 6.4 9.3 2.8-.3 3.1-1.9 5.1-4.2 6.3h10.6c-2.3-1.2-3.9-3.2-4.2-6.3 3.8 3.6 8.9 1.6 9.3-2.8C22 9 12 3 11 .4Z" transform="translate(0 0) rotate(0) scale(12.27273 12.16667) translate(-11 -12)" fill="url(#ink)" />
+</g>
+</svg>

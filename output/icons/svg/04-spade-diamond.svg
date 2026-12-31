@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" role="img" aria-labelledby="title">
+<title id="title">トランプdeダブルス♦️♠️　ダイヤのスペード</title>
+<defs>
+<linearGradient id="table" x1=".15" y1="0" x2=".69" y2="1">
+<stop offset="0" stop-color="#12634e"/>
+<stop offset="0.3333333333333333" stop-color="#094d3d"/>
+<stop offset="0.6666666666666666" stop-color="#033c32"/>
+<stop offset="1" stop-color="#02312b"/>
+</linearGradient>
+<linearGradient id="card" x1="0" y1="0" x2=".33" y2="1">
+<stop offset="0" stop-color="#ffffff"/>
+<stop offset="0.5" stop-color="#fffef7"/>
+<stop offset="1" stop-color="#fff7e6"/>
+</linearGradient>
+<linearGradient id="red" x1="0" y1="0" x2=".33" y2="1">
+<stop offset="0" stop-color="#ec3b4d"/>
+<stop offset="0.5" stop-color="#c61f38"/>
+<stop offset="1" stop-color="#b61e38"/>
+</linearGradient>
+<linearGradient id="gold" x1=".29" y1="0" x2=".65" y2="1">
+<stop offset="0" stop-color="#fff0bd"/>
+<stop offset="0.5" stop-color="#ffda82"/>
+<stop offset="1" stop-color="#efb64e"/>
+</linearGradient>
+<linearGradient id="rim" x1=".07" y1=".1" x2=".87" y2=".9">
+<stop offset="0" stop-color="#dec590"/>
+<stop offset="0.5" stop-color="#fff0c7"/>
+<stop offset="1" stop-color="#d6ad62"/>
+</linearGradient>
+<filter id="shadow" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
+<feGaussianBlur stdDeviation="21"/>
+</filter>
+<filter id="soft" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
+<feGaussianBlur stdDeviation="9"/>
+</filter>
+<radialGradient id="glow" cx=".2" cy="0" r="1">
+<stop stop-color="#1f9061" stop-opacity=".26"/>
+<stop offset="1" stop-color="#38885d" stop-opacity="0"/>
+</radialGradient>
+</defs>
+<rect x="0" y="0" width="1024" height="1024" rx="0" fill="url(#table)" />
+<rect x="0" y="0" width="1024" height="1024" rx="0" fill="url(#glow)" />
+<g transform="translate(0 34)" opacity="0.47" filter="url(#shadow)">
+<path d="M11 .4C10 3 0 9 .6 14.4c.4 4.4 5.5 6.4 9.3 2.8-.3 3.1-1.9 5.1-4.2 6.3h10.6c-2.3-1.2-3.9-3.2-4.2-6.3 3.8 3.6 8.9 1.6 9.3-2.8C22 9 12 3 11 .4Z" transform="translate(512 501) rotate(0) scale(33.86364 31.79167) translate(-11 -12)" fill="#001b16" stroke="#001b16" stroke-width=".42" stroke-linejoin="round"/>
+</g>
+<g transform="translate(0 21)" opacity="0.38" filter="url(#soft)">
+<path d="M11 .4C10 3 0 9 .6 14.4c.4 4.4 5.5 6.4 9.3 2.8-.3 3.1-1.9 5.1-4.2 6.3h10.6c-2.3-1.2-3.9-3.2-4.2-6.3 3.8 3.6 8.9 1.6 9.3-2.8C22 9 12 3 11 .4Z" transform="translate(512 501) rotate(0) scale(33.86364 31.79167) translate(-11 -12)" fill="#001b16" stroke="#001b16" stroke-width=".42" stroke-linejoin="round"/>
+</g>
+<path d="M11 .4C10 3 0 9 .6 14.4c.4 4.4 5.5 6.4 9.3 2.8-.3 3.1-1.9 5.1-4.2 6.3h10.6c-2.3-1.2-3.9-3.2-4.2-6.3 3.8 3.6 8.9 1.6 9.3-2.8C22 9 12 3 11 .4Z" transform="translate(512 518) rotate(0) scale(33.86364 31.79167) translate(-11 -12)" fill="url(#gold)" stroke="url(#gold)" stroke-width=".42" stroke-linejoin="round"/>
+<rect x="325.41" y="866.6" width="373.18" height="17" rx="0" fill="#f4c466" />
+<path d="M11 .4C10 3 0 9 .6 14.4c.4 4.4 5.5 6.4 9.3 2.8-.3 3.1-1.9 5.1-4.2 6.3h10.6c-2.3-1.2-3.9-3.2-4.2-6.3 3.8 3.6 8.9 1.6 9.3-2.8C22 9 12 3 11 .4Z" transform="translate(512 501) rotate(0) scale(33.86364 31.79167) translate(-11 -12)" fill="url(#card)" stroke="url(#card)" stroke-width=".42" stroke-linejoin="round"/>
+<path d="M512 306L651 493L512 680L373 493Z" fill="url(#red)" stroke="url(#rim)" stroke-width="19" stroke-linejoin="round"/>
+    <path d="M512 306L651 493L512 680L373 493Z" fill="url(#red)"/>
+<path fill="#ff5360" d="M512 306L373 493L512 480Z"/>
+    <path fill="#e32d43" d="M512 306L651 493L512 480Z"/>
+<path fill="#a81232" d="M512 680L651 493L512 480Z"/>
+</svg>

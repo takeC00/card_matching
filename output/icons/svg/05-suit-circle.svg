@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" role="img" aria-labelledby="title">
+<title id="title">トランプdeダブルス♦️♠️　4人の輪</title>
+<defs>
+<linearGradient id="red" x1="0" y1="0" x2=".33" y2="1">
+<stop offset="0" stop-color="#ec3b4d"/>
+<stop offset="0.5" stop-color="#c61f38"/>
+<stop offset="1" stop-color="#b61e38"/>
+</linearGradient>
+<linearGradient id="gold" x1=".29" y1="0" x2=".65" y2="1">
+<stop offset="0" stop-color="#fff0bd"/>
+<stop offset="0.5" stop-color="#ffda82"/>
+<stop offset="1" stop-color="#efb64e"/>
+</linearGradient>
+<linearGradient id="rim" x1=".07" y1=".1" x2=".87" y2=".9">
+<stop offset="0" stop-color="#dec590"/>
+<stop offset="0.5" stop-color="#fff0c7"/>
+<stop offset="1" stop-color="#d6ad62"/>
+</linearGradient>
+<linearGradient id="light" x1="0" y1="0" x2=".54" y2="1">
+<stop offset="0" stop-color="#fffef8"/>
+<stop offset="1" stop-color="#fbf5e4"/>
+</linearGradient>
+<linearGradient id="emerald" x1=".3" y1="0" x2=".64" y2="1">
+<stop offset="0" stop-color="#137359"/>
+<stop offset="1" stop-color="#064434"/>
+</linearGradient>
+
+</defs>
+<rect x="0" y="0" width="1024" height="1024" rx="0" fill="url(#light)" />
+<g transform="rotate(0 512 512)" >
+<path d="M672 146A400 400 0 0 1 878 352" fill="none" stroke="url(#rim)" stroke-width="24" stroke-linecap="round"/>
+</g>
+<g transform="rotate(90 512 512)" >
+<path d="M672 146A400 400 0 0 1 878 352" fill="none" stroke="url(#rim)" stroke-width="24" stroke-linecap="round"/>
+</g>
+<g transform="rotate(180 512 512)" >
+<path d="M672 146A400 400 0 0 1 878 352" fill="none" stroke="url(#rim)" stroke-width="24" stroke-linecap="round"/>
+</g>
+<g transform="rotate(270 512 512)" >
+<path d="M672 146A400 400 0 0 1 878 352" fill="none" stroke="url(#rim)" stroke-width="24" stroke-linecap="round"/>
+</g>
+<path d="M11 .4C10 3 0 9 .6 14.4c.4 4.4 5.5 6.4 9.3 2.8-.3 3.1-1.9 5.1-4.2 6.3h10.6c-2.3-1.2-3.9-3.2-4.2-6.3 3.8 3.6 8.9 1.6 9.3-2.8C22 9 12 3 11 .4Z" transform="translate(512 253) rotate(0) scale(14.63636 12.87500) translate(-11 -12)" fill="url(#emerald)" />
+<path d="M11 0 20.4 12 11 24 1.6 12Z" transform="translate(777 512) rotate(90) scale(15.90909 13.08333) translate(-11 -12)" fill="url(#red)" />
+<path d="M11 .5a5.7 5.7 0 0 0-3.4 10.3 5.5 5.5 0 1 0 2.1 7C9.4 20.7 8 22 6.3 23.5h9.4c-1.7-1.5-3.1-2.8-3.4-5.7a5.5 5.5 0 1 0 2.1-7A5.7 5.7 0 0 0 11 .5Z" transform="translate(512 771) rotate(180) scale(13.63636 12.87500) translate(-11 -12)" fill="url(#emerald)" />
+<path d="M11 23C9 19 0 13 0 6.8 0-.3 8-1.4 11 5.1 14-1.4 22-.3 22 6.8 22 13 13 19 11 23Z" transform="translate(244 512) rotate(90) scale(13.54545 12.66667) translate(-11 -12)" fill="url(#red)" />
+<path d="M512 406Q540 486 618 512Q540 538 512 618Q484 538 406 512Q485 486 512 406Z" fill="url(#gold)" stroke="#edb748" stroke-width="6" stroke-linejoin="round" transform="translate(512 512) scale(.734) translate(-512 -512)"/>
+</svg>
