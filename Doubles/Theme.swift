@@ -85,9 +85,28 @@ struct PrimaryButton: ButtonStyle {
 }
 
 struct AppTitle: View {
+    private static let letteringGold = LinearGradient(
+        stops: [
+            .init(color: Color(red: 1, green: 0.73, blue: 0.19), location: 0.14),
+            .init(color: Color(red: 1, green: 0.97, blue: 0.75), location: 0.42),
+            .init(color: Color(red: 1, green: 0.81, blue: 0.29), location: 0.58),
+            .init(color: Color(red: 0.89, green: 0.55, blue: 0.10), location: 0.73),
+            .init(color: Color(red: 1, green: 0.89, blue: 0.48), location: 0.89)
+        ],
+        startPoint: UnitPoint(x: 0.26, y: 0), endPoint: UnitPoint(x: 0.74, y: 1)
+    )
+
     var body: some View {
         HStack(spacing: 2) {
-            Text("トランプdeダブルス").fontWeight(.black)
+            Text("トランプ").fontWeight(.black)
+            Text(verbatim: "de")
+                .font(.custom("SnellRoundhand-Black", fixedSize: 48))
+                .foregroundStyle(Self.letteringGold)
+                .shadow(color: .black.opacity(0.32), radius: 1, y: 1)
+                .padding(.leading, 1)
+                .padding(.trailing, 5)
+                .frame(height: 34)
+            Text("ダブルス").fontWeight(.black)
             Text(verbatim: "♦︎").foregroundStyle(Color(red: 1, green: 0.36, blue: 0.39))
             Text(verbatim: "♠︎")
         }
