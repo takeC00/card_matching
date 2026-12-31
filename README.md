@@ -6,11 +6,15 @@
 
 ## iPhoneアプリの起動
 
-1. Xcodeで [Doubles.xcodeproj](Doubles.xcodeproj) を開きます。
+1. Xcodeで [Doubles.xcodeproj](Doubles.xcodeproj) を開きます。フォルダを開いて「Doubles-Package」と表示されたときは、ロジック検証用のパッケージが選ばれています。
 2. スキーム「Doubles」でiOS 17以降のiPhoneシミュレータを選び、⌘Rで起動します。外部ライブラリは不要です。
 3. 初期値は10人・1人4試合です。「使うカードを確認」で札を配り、「試合一覧を開く」で組み合わせを作成します。
 
-実機ではターゲット「Doubles」の「Signing & Capabilities」で開発チームと使用可能なBundle Identifierを設定します。リポジトリの識別子は仮の値です。
+### 実機での起動
+
+MacにiPhoneの開発用証明書とプロファイルがある場合は、[Signing.xcconfig](Signing.xcconfig) と同じ場所に `Signing.local.xcconfig` を作り、`DEVELOPMENT_TEAM = 自分のチームID` の1行を記載します。このファイルはGitの管理対象外です。設定済みなら、Xcodeで接続中のiPhoneを選択し、⌘Rで起動できます。
+
+署名に関するエラーが表示されたら、ターゲット「Doubles」の「Signing & Capabilities」で開発チームとBundle Identifierを確認してください。シミュレータでは開発チームの指定は不要です。
 
 ![iPhoneシミュレータで確認した試合設定・試合一覧・結果](output/ios-preview.png)
 

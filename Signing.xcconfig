@@ -1,0 +1,2 @@
+// 実機用の開発チームは各開発者のMacで指定する。
+#include? "Signing.local.xcconfig"
