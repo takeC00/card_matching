@@ -1,0 +1,75 @@
+import SwiftUI
+
+extension Color {
+    static let felt = Color(red: 0.035, green: 0.21, blue: 0.177)
+    static let gold = Color(red: 1, green: 0.86, blue: 0.51)
+    static let mintText = Color(red: 0.8, green: 0.89, blue: 0.85)
+    static let ink = Color(red: 0.063, green: 0.184, blue: 0.157)
+    static let paper = Color(red: 1, green: 0.998, blue: 0.969)
+    static let suitRed = Color(red: 0.78, green: 0.115, blue: 0.217)
+}
+
+struct FeltBackground: View {
+    var hero = false
+
+    var body: some View {
+        ZStack {
+            LinearGradient(colors: [Color(red: 0.03, green: 0.31, blue: 0.25), .felt, .felt],
+                           startPoint: .topLeading, endPoint: .bottomTrailing)
+            Canvas { context, size in
+                let center = CGPoint(x: size.width * (hero ? 0.5 : 0.88), y: hero ? size.height * 0.23 : 10)
+                for r in stride(from: 72.0, through: 308, by: 14) {
+                    let frame = CGRect(x: center.x - r, y: center.y - r, width: 2*r, height: 2*r)
+                    context.stroke(Path(ellipseIn: frame), with: .color(.mintText.opacity(0.1)), lineWidth: 0.8)
+                }
+            }
+        }
+        .ignoresSafeArea()
+        .allowsHitTesting(false)
+    }
+}
+
+struct CardFace: View {
+    let card: Card
+    var size: CGFloat = 17
+
+    var body: some View {
+        HStack(spacing: 4) {
+            Text(verbatim: card.suit + "\u{FE0E}")
+                .font(.system(size: size * 1.17, weight: .bold))
+            Text(verbatim: card.rank)
+                .font(.system(size: size, weight: .bold, design: .serif))
+        }
+        .lineLimit(1)
+        .minimumScaleFactor(0.69)
+        .foregroundStyle(card.isRed ? Color.suitRed : .ink)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(card.spokenName)
+    }
+}
+
+struct PrimaryButton: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .font(.headline)
+            .frame(maxWidth: .infinity, minHeight: 54)
+            .foregroundStyle(Color.ink)
+            .background(Color.gold, in: RoundedRectangle(cornerRadius: 14))
+            .opacity(configuration.isPressed ? 0.75 : 1)
+    }
+}
+
+struct AppTitle: View {
+    var body: some View {
+        HStack(spacing: 2) {
+            Text("トランプdeダブルス").fontWeight(.black)
+            Text(verbatim: "♦︎").foregroundStyle(Color(red: 1, green: 0.36, blue: 0.39))
+            Text(verbatim: "♠︎")
+        }
+        .font(.system(size: 28, weight: .heavy))
+        .lineLimit(1)
+        .minimumScaleFactor(0.7)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("トランプでダブルス")
+    }
+}
