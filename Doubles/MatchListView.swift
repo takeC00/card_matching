@@ -6,6 +6,7 @@ struct MatchListView: View {
     @State private var pendingOnly = false
     @State private var last: ScoreEdit?
     @State private var correcting: Match?
+    @State private var changing: RosterAction?
     @State private var lockedUntil = Date.distantPast
 
     private var pending: Int { session.matches.count - session.completedCount }
@@ -13,6 +14,15 @@ struct MatchListView: View {
     var body: some View {
         VStack(spacing: 0) {
             header
+            HStack(spacing: 10) {
+                changeButton(.join, disabled: session.participants.count == 52)
+                changeButton(.leave, disabled: session.active.isEmpty)
+            }
+            .padding(.bottom, 12)
+            if session.pausedFrom != nil {
+                Text("試合を保留中です。「途中参加」で4人そろうと再開します。")
+                    .font(.footnote).foregroundStyle(Color.gold).padding(.bottom, 10)
+            }
             filters
             ScrollView {
                 LazyVStack(spacing: 0) {
@@ -37,6 +47,12 @@ struct MatchListView: View {
             }
         }
         .padding(.horizontal, 18)
+        .sheet(item: $changing) { action in
+            RosterSheet(session: session, action: action) { updated in
+                last = nil
+                save(updated)
+            }
+        }
         .confirmationDialog(
             correcting.map { "第\($0.id)試合の記録を訂正" } ?? "",
             isPresented: Binding(get: { correcting != nil }, set: { if !$0 { correcting = nil } }),
@@ -48,6 +64,20 @@ struct MatchListView: View {
             Button("未入力に戻す", role: .destructive) { record(nil, for: match.id) }
             Button("キャンセル", role: .cancel) {}
         }
+    }
+
+    private func changeButton(_ action: RosterAction, disabled: Bool) -> some View {
+        Button { changing = action } label: {
+            Label(action.title, systemImage: action == .join ? "plus" : "minus")
+                .font(.subheadline.bold())
+                .frame(maxWidth: .infinity, minHeight: 44)
+                .background(.white.opacity(0.085), in: RoundedRectangle(cornerRadius: 10))
+                .overlay { RoundedRectangle(cornerRadius: 10).stroke(.white.opacity(0.2)) }
+        }
+        .buttonStyle(.plain)
+        .disabled(disabled || pending == 0)
+        .opacity(disabled || pending == 0 ? 0.45 : 1)
+        .accessibilityIdentifier(action == .join ? "join" : "leave")
     }
 
     private var header: some View {
