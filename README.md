@@ -122,11 +122,16 @@ MacにiPhoneの開発用証明書とプロファイルがある場合は、[Sign
 
 [![App Storeの表示例。左はプロダクトページ、右は検索結果](output/app-store/preview.png)](output/app-store/README.md)
 
-[App Store用のPNG 3点（ZIP）](output/app-store.zip) ／ [画像サイズとSVG原稿](output/app-store/README.md) ／ [縦長スクリーンショット案](output/brand/store-preview.png)
+[アイコン・ヘッダー・検索画像のPNG 3点（ZIP）](output/app-store.zip) ／ [画像サイズとSVG原稿](output/app-store/README.md)
 
-[13インチiPad用スクリーンショット5枚（ZIP）](output/app-store-ipad-13.zip) ／ [5枚のプレビュー](output/app-store/ipad-13-preview.png)
+### App Store提出用スクリーンショット
 
-[アプリ内・Web用素材とスクリーンショット案](output/brand/README.md) ／ [関連素材のZIP](output/brand-assets.zip)
+| 端末 | 縦向きのサイズ（px） | PNG 5枚 | プレビュー |
+| --- | --- | --- | --- |
+| 6.9インチiPhone | 1320 × 2868 | [iPhone用ZIP](output/app-store-iphone-6-9.zip) | [5枚を確認](output/app-store/iphone-6-9-preview.png) |
+| 13インチiPad（互換表示） | 2064 × 2752 | [iPad用ZIP](output/app-store-ipad-13.zip) | [5枚を確認](output/app-store/ipad-13-preview.png) |
+
+[アプリ内・Web用素材](output/brand/README.md) ／ [関連素材のZIP](output/brand-assets.zip) ／ [スクリーンショットの初期案3枚](output/brand/store-preview.png)
 
 ## 関連資料
 
