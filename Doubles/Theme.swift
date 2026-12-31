@@ -114,20 +114,25 @@ struct AppTitle: View {
                 .padding(.trailing, 5)
                 .frame(height: size * 1.2)
             Text("ダブルス").fontWeight(.black)
-            Text(verbatim: "♦︎").foregroundStyle(Color(red: 1, green: 0.36, blue: 0.39))
-            Image(systemName: "suit.spade.fill")
-                .font(.system(size: size * 0.8, weight: .regular))
-                .foregroundStyle(.black)
-                .background {
-                    Image(systemName: "suit.spade.fill")
-                        .font(.system(size: size * 0.8, weight: .heavy))
-                        .foregroundStyle(Color(red: 1, green: 0.92, blue: 0.70))
-                }
+            outlinedSuit("suit.diamond.fill", color: Color(red: 1, green: 0.36, blue: 0.39))
+            outlinedSuit("suit.spade.fill", color: .black)
         }
         .font(.system(size: size, weight: .heavy))
         .lineLimit(1)
         .minimumScaleFactor(0.7)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("トランプでダブルス")
+    }
+
+    private func outlinedSuit(_ systemName: String, color: Color) -> some View {
+        let symbol = Image(systemName: systemName)
+        return symbol
+            .font(.system(size: size * 0.8, weight: .regular))
+            .foregroundStyle(color)
+            .background {
+                symbol
+                    .font(.system(size: size * 0.8, weight: .heavy))
+                    .foregroundStyle(Color(red: 1, green: 0.92, blue: 0.70))
+            }
     }
 }
