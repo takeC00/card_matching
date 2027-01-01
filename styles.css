@@ -192,3 +192,30 @@ article a { font-weight: 650; color: #08634d; }
   .intro h1 { font-size: 1.72rem; }
   .contact-action .button { padding-inline: 6px; }
 }
+
+.catalog-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: .88rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.catalog-link span[aria-hidden] { margin-left: 6px; }
+.catalog-link:hover { text-decoration: underline; }
+header .catalog-link { color: var(--gold); }
+@media (max-width: 760px) {
+  header .with-catalog { flex-wrap: wrap; padding: 12px 0 8px; gap: 4px; }
+  .with-catalog .links { width: 100%; order: 1; }
+  footer .with-catalog { display: grid; grid-template-columns: auto auto; justify-content: space-between; }
+  footer .with-catalog small { grid-row: 2; }
+  footer .catalog-link { grid-row: 2; justify-self: end; }
+  footer .with-catalog a:nth-of-type(2) { justify-self: end; }
+}
+@media (max-width: 435px) {
+  header .catalog-link .author { display: none; }
+  .catalog-link { font-size: .8rem; }
+}
+@media (max-width: 357px) {
+  .with-catalog .brand { font-size: 1rem; gap: 7px; }
+}
