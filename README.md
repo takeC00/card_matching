@@ -6,7 +6,7 @@
 
 ## サポートとプライバシー
 
-[使い方とお問い合わせ](https://takec00.github.io/card_matching/) ／ [プライバシーポリシー](https://takec00.github.io/card_matching/privacy.html)
+[使い方とお問い合わせ](https://takec00.github.io/card_matching/) ／ [プライバシーポリシー](https://takec00.github.io/card_matching/privacy.html) ／ [開発者の他のアプリ](https://takec00.github.io/apps/)
 
 アプリからは、試合表を作成する前はトップ右上の歯車、作成後は「カード」タブの下部から開けます。GitHub Issuesへの投稿は公開されるため、個人情報は記載しないでください。
 

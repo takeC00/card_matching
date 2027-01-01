@@ -20,7 +20,7 @@ final class GenerationModeUITests: XCTestCase {
     }
 
     private func assertSupportLinks(_ app: XCUIApplication) {
-        for id in ["supportLink", "privacyLink"] {
+        for id in ["supportLink", "privacyLink", "otherAppsLink"] {
             let link = app.descendants(matching: .any)[id].firstMatch
             XCTAssertTrue(link.waitForExistence(timeout: 3), id)
             XCTAssertTrue(link.isHittable, id)

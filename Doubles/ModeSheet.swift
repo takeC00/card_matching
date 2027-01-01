@@ -61,7 +61,7 @@ struct ModeSheet: View {
         .foregroundStyle(.white)
         .presentationBackground(Color.felt)
         .presentationDragIndicator(.visible)
-        .presentationDetents([.height(515), .large])
+        .presentationDetents([.height(559), .large])
     }
 
     private func modeButton(_ option: GenerationMode) -> some View {
